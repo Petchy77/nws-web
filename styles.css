@@ -563,6 +563,30 @@ button, input, textarea, select { font: inherit; color: inherit; }
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
+  scroll-margin-top: 110px;
+}
+
+.jobs-grid.is-job-detail { grid-template-columns: minmax(0, 1fr); }
+.job-back { justify-self: start; color: var(--blue-deep); }
+.jobs-grid:not(.is-job-detail) .job-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: none;
+  padding: clamp(20px, 4vw, 36px);
+}
+.jobs-grid:not(.is-job-detail) .job-card h3 { font-size: 24px; }
+.job-detail-link {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--blue-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.jobs-grid:not(.is-job-detail) .job-summary {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
 }
 
 .job-card {

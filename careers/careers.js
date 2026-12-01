@@ -369,8 +369,26 @@
   function renderJobs(jobs) {
     jobsGridEl.textContent = "";
     jobSelectEl.textContent = "";
+    var requestedJobId = new URLSearchParams(location.search).get("job");
+    var selectedJob = jobs.find(function (job) { return job.id === requestedJobId; });
+    jobsGridEl.classList.toggle("is-job-detail", Boolean(selectedJob));
+
+    if (selectedJob) {
+      var back = document.createElement("a");
+      back.className = "job-back";
+      back.href = "/careers/#jobs-grid";
+      back.appendChild(bilingualSpan("← ดูทุกตำแหน่ง", "← All openings"));
+      jobsGridEl.appendChild(back);
+    }
 
     jobs.forEach(function (job) {
+      var opt = document.createElement("option");
+      opt.value = job.id;
+      opt.setAttribute("data-th", job.title.th + " (" + job.id + ")");
+      opt.setAttribute("data-en", job.title.en + " (" + job.id + ")");
+      jobSelectEl.appendChild(opt);
+      if (selectedJob && job !== selectedJob) return;
+
       var card = document.createElement("article");
       card.className = "job-card";
       card.setAttribute("data-job-id", job.id);
@@ -399,8 +417,6 @@
         meta.appendChild(locPill);
       }
 
-      card.appendChild(meta);
-
       var h3 = document.createElement("h3");
       h3.appendChild(bilingualSpan(job.title.th, job.title.en));
       card.appendChild(h3);
@@ -410,10 +426,19 @@
       summary.appendChild(bilingualSpan(job.summary.th, job.summary.en));
       card.appendChild(summary);
 
-      var details = document.createElement("details");
-      var detailsLabel = document.createElement("summary");
-      detailsLabel.appendChild(bilingualSpan("ดูรายละเอียดงาน", "View job details"));
-      details.appendChild(detailsLabel);
+      if (meta.childElementCount) card.appendChild(meta);
+
+      if (!selectedJob) {
+        var link = document.createElement("a");
+        link.className = "job-detail-link";
+        link.href = "/careers/?job=" + encodeURIComponent(job.id) + "#jobs-grid";
+        link.appendChild(bilingualSpan("ดูรายละเอียดและสมัคร →", "View details and apply →"));
+        card.appendChild(link);
+        jobsGridEl.appendChild(card);
+        return;
+      }
+
+      var details = document.createElement("div");
       function appendJobList(items, titleTh, titleEn) {
         var th = items && Array.isArray(items.th) ? items.th : [];
         var en = items && Array.isArray(items.en) ? items.en : [];
@@ -433,7 +458,7 @@
       }
       appendJobList(job.duties, "หน้าที่รับผิดชอบ", "Responsibilities");
       appendJobList(job.requirements, "คุณสมบัติ", "Qualifications");
-      if (details.childElementCount > 1) card.appendChild(details);
+      if (details.childElementCount) card.appendChild(details);
 
       var deadline = formatDeadline(job.closesAt);
       if (deadline) {
@@ -461,11 +486,6 @@
 
       jobsGridEl.appendChild(card);
 
-      var opt = document.createElement("option");
-      opt.value = job.id;
-      opt.setAttribute("data-th", job.title.th + " (" + job.id + ")");
-      opt.setAttribute("data-en", job.title.en + " (" + job.id + ")");
-      jobSelectEl.appendChild(opt);
     });
 
     var generalOpt = document.createElement("option");
@@ -475,7 +495,7 @@
     jobSelectEl.appendChild(generalOpt);
 
     syncSelectOptionLabels();
-    selectJob(jobs.length > 0 ? jobs[0].id : rules.GENERAL_JOB_ID, false);
+    selectJob(selectedJob ? selectedJob.id : jobs.length > 0 ? jobs[0].id : rules.GENERAL_JOB_ID, false);
   }
 
   function renderEducationOptions() {
@@ -564,6 +584,7 @@
         renderJobs(openJobs);
         loadTurnstile(siteKey);
         setSectionState(openJobs.length === 0 ? "empty" : "ready");
+        if (location.hash === "#jobs-grid" && openJobs.length) jobsGridEl.scrollIntoView();
       })
       .catch(function () {
         sampleNoticeEl.hidden = true;
