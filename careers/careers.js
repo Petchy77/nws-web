@@ -264,7 +264,8 @@
     emptyEl.hidden = state !== "empty";
     if (notLiveEl) notLiveEl.hidden = state !== "not-live";
     jobsGridEl.hidden = state !== "ready";
-    applySectionEl.hidden = state !== "ready" && state !== "empty";
+    applySectionEl.hidden = jobsGridEl.classList.contains("is-job-detail") ||
+      (state !== "ready" && state !== "empty");
   }
 
   function clearFeedback() {
@@ -372,6 +373,7 @@
     var requestedJobId = new URLSearchParams(location.search).get("job");
     var selectedJob = jobs.find(function (job) { return job.id === requestedJobId; });
     jobsGridEl.classList.toggle("is-job-detail", Boolean(selectedJob));
+    jobSelectEl.disabled = Boolean(selectedJob);
 
     if (selectedJob) {
       var back = document.createElement("a");
@@ -479,6 +481,8 @@
       btn.appendChild(bilingualSpan("สมัครตำแหน่งนี้", "Apply for this position"));
       btn.addEventListener("click", function () {
         clearFeedback();
+        applySectionEl.hidden = false;
+        loadTurnstile(resolveTurnstileSiteKey());
         selectJob(job.id, true);
       });
       actions.appendChild(btn);
@@ -582,7 +586,7 @@
         sampleNoticeEl.hidden = !data.isSampleData;
         openJobs = rules.getOpenJobs(data, Date.now(), { allowSampleData: allowSample });
         renderJobs(openJobs);
-        loadTurnstile(siteKey);
+        if (!jobsGridEl.classList.contains("is-job-detail")) loadTurnstile(siteKey);
         setSectionState(openJobs.length === 0 ? "empty" : "ready");
         if (location.hash === "#jobs-grid" && openJobs.length) jobsGridEl.scrollIntoView();
       })
@@ -801,9 +805,10 @@
             referenceId: result.body.referenceId,
             jobTitle: result.body.jobTitle
           });
+          var appliedJobId = jobSelectEl.value;
           formEl.reset();
           fileInfoEl.textContent = "";
-          selectJob(openJobs.length > 0 ? openJobs[0].id : rules.GENERAL_JOB_ID, false);
+          selectJob(appliedJobId, false);
           return;
         }
 
