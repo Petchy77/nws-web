@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.15",
+  "version": "2026-12-01.16",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:34:56.994Z",
+  "updatedAt": "2026-12-01T15:38:15.127Z",
   "jobs": [
     {
       "id": "it-support",
@@ -201,8 +201,8 @@
       },
       "openings": 1,
       "salary": {
-        "th": "ตามประสบการณ์และการเจรจา",
-        "en": "Negotiable based on experience"
+        "th": "25,000–40,000 บาทต่อเดือน (ตามประสบการณ์)",
+        "en": "THB 25,000–40,000 per month (depending on experience)"
       },
       "contractDuration": {
         "th": "1–2 ปี",
@@ -347,8 +347,8 @@
       },
       "openings": 1,
       "salary": {
-        "th": "ตามประสบการณ์และการเจรจา",
-        "en": "Negotiable based on experience"
+        "th": "60,000–120,000 บาทต่อเดือน (ตามประสบการณ์)",
+        "en": "THB 60,000–120,000 per month (depending on experience)"
       },
       "contractDuration": {
         "th": "1–2 ปี",
@@ -435,8 +435,8 @@
       },
       "openings": 1,
       "salary": {
-        "th": "ตามประสบการณ์และการเจรจา",
-        "en": "Negotiable based on experience"
+        "th": "20,000–40,000 บาทต่อเดือน (ตามประสบการณ์)",
+        "en": "THB 20,000–40,000 per month (depending on experience)"
       },
       "contractDuration": {
         "th": "1–2 ปี",
@@ -569,8 +569,8 @@
       },
       "openings": 1,
       "salary": {
-        "th": "ตามประสบการณ์และการเจรจา",
-        "en": "Negotiable based on experience"
+        "th": "45,000–65,000 บาทต่อเดือน (ตามประสบการณ์)",
+        "en": "THB 45,000–65,000 per month (depending on experience)"
       },
       "contractDuration": {
         "th": "1–2 ปี",
@@ -717,8 +717,8 @@
       },
       "openings": 1,
       "salary": {
-        "th": "ตามประสบการณ์และการเจรจา",
-        "en": "Negotiable based on experience"
+        "th": "25,000–55,000 บาทต่อเดือน (ตามประสบการณ์)",
+        "en": "THB 25,000–55,000 per month (depending on experience)"
       },
       "contractDuration": {
         "th": "1–2 ปี",
