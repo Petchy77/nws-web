@@ -34,6 +34,13 @@
   var nav = document.getElementById("site-nav");
 
   if (menuBtn && nav) {
+    var closeMenu = function (returnFocus) {
+      if (!nav.classList.contains("open")) return;
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (returnFocus) { menuBtn.focus(); }
+    };
+
     menuBtn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -41,9 +48,20 @@
 
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        nav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
+        closeMenu(false);
       });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu(true);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) {
+        closeMenu(false);
+      }
     });
   }
 
