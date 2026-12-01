@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.12",
+  "version": "2026-12-01.13",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:28:48.242Z",
+  "updatedAt": "2026-12-01T15:31:16.640Z",
   "jobs": [
     {
       "id": "it-support",
@@ -99,6 +99,10 @@
       "workHours": {
         "th": "08:00–17:00 น.",
         "en": "08:00–17:00"
+      },
+      "contractDuration": {
+        "th": "ตามข้อตกลงและลักษณะโครงการ",
+        "en": "As agreed based on the project"
       }
     },
     {
@@ -195,7 +199,23 @@
         "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
         "en": "NWS office, Pathum Thani, Thailand"
       },
-      "openings": 1
+      "openings": 1,
+      "salary": {
+        "th": "ตามประสบการณ์และการเจรจา",
+        "en": "Negotiable based on experience"
+      },
+      "contractDuration": {
+        "th": "ตามข้อตกลงและลักษณะโครงการ",
+        "en": "As agreed based on the project"
+      },
+      "workdays": {
+        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
+        "en": "Monday–Friday or according to the project schedule"
+      },
+      "workHours": {
+        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
+        "en": "08:00–17:00 or according to the project schedule"
+      }
     },
     {
       "id": "project-manager",
@@ -324,6 +344,23 @@
       "worksite": {
         "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
         "en": "NWS office, Pathum Thani, Thailand"
+      },
+      "openings": 1,
+      "salary": {
+        "th": "ตามประสบการณ์และการเจรจา",
+        "en": "Negotiable based on experience"
+      },
+      "contractDuration": {
+        "th": "ตามข้อตกลงและลักษณะโครงการ",
+        "en": "As agreed based on the project"
+      },
+      "workdays": {
+        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
+        "en": "Monday–Friday or according to the project schedule"
+      },
+      "workHours": {
+        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
+        "en": "08:00–17:00 or according to the project schedule"
       }
     },
     {
@@ -395,6 +432,23 @@
       "worksite": {
         "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
         "en": "NWS office, Pathum Thani, Thailand"
+      },
+      "openings": 1,
+      "salary": {
+        "th": "ตามประสบการณ์และการเจรจา",
+        "en": "Negotiable based on experience"
+      },
+      "contractDuration": {
+        "th": "ตามข้อตกลงและลักษณะโครงการ",
+        "en": "As agreed based on the project"
+      },
+      "workdays": {
+        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
+        "en": "Monday–Friday or according to the project schedule"
+      },
+      "workHours": {
+        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
+        "en": "08:00–17:00 or according to the project schedule"
       }
     },
     {
@@ -512,6 +566,31 @@
       "worksite": {
         "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
         "en": "NWS office, Pathum Thani, Thailand"
+      },
+      "openings": 1,
+      "salary": {
+        "th": "ตามประสบการณ์และการเจรจา",
+        "en": "Negotiable based on experience"
+      },
+      "contractDuration": {
+        "th": "ตามข้อตกลงและลักษณะโครงการ",
+        "en": "As agreed based on the project"
+      },
+      "workdays": {
+        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
+        "en": "Monday–Friday or according to the project schedule"
+      },
+      "workHours": {
+        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
+        "en": "08:00–17:00 or according to the project schedule"
+      },
+      "benefits": {
+        "th": [
+          "สวัสดิการตามกฎหมายและเงื่อนไขการจ้างงาน"
+        ],
+        "en": [
+          "Statutory benefits and benefits under the terms of employment"
+        ]
       }
     },
     {
@@ -635,6 +714,31 @@
       "worksite": {
         "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
         "en": "NWS office, Pathum Thani, Thailand"
+      },
+      "openings": 1,
+      "salary": {
+        "th": "ตามประสบการณ์และการเจรจา",
+        "en": "Negotiable based on experience"
+      },
+      "contractDuration": {
+        "th": "ตามข้อตกลงและลักษณะโครงการ",
+        "en": "As agreed based on the project"
+      },
+      "workdays": {
+        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
+        "en": "Monday–Friday or according to the project schedule"
+      },
+      "workHours": {
+        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
+        "en": "08:00–17:00 or according to the project schedule"
+      },
+      "benefits": {
+        "th": [
+          "สวัสดิการตามกฎหมายและเงื่อนไขการจ้างงาน"
+        ],
+        "en": [
+          "Statutory benefits and benefits under the terms of employment"
+        ]
       }
     }
   ],
