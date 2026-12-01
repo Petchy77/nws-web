@@ -505,6 +505,10 @@
         "error-callback": function () { turnstileToken = ""; }
       });
     };
+    if (window.turnstile) {
+      window.nwsCareersTurnstileReady();
+      return;
+    }
     var script = document.createElement("script");
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nwsCareersTurnstileReady";
     script.async = true;
@@ -670,6 +674,10 @@
     }
 
     if (!turnstileToken) {
+      if (turnstileWidgetId === null && captchaEl.hidden) {
+        captchaEl.hidden = false;
+        loadTurnstile(resolveTurnstileSiteKey());
+      }
       showFeedback("is-error", "CAPTCHA_REQUIRED");
       return;
     }
@@ -725,6 +733,7 @@
 
     setSubmittingState(true);
 
+    var accepted = false;
     fetch(apiUrl, {
       method: "POST",
       headers: { "X-Turnstile-Token": turnstileToken },
@@ -742,7 +751,15 @@
           });
       })
       .then(function (result) {
-        if (result.status === 202 && result.body && result.body.ok) {
+        if (result.status === 202 && result.body && result.body.ok === true &&
+            result.body.referenceId && !result.body.messageCode) {
+          accepted = true;
+          turnstileToken = "";
+          captchaEl.hidden = true;
+          if (window.turnstile && turnstileWidgetId !== null) {
+            try { window.turnstile.remove(turnstileWidgetId); } catch (e) {}
+          }
+          turnstileWidgetId = null;
           showFeedback("is-success", "APPLICATION_ACCEPTED", {
             referenceId: result.body.referenceId,
             jobTitle: result.body.jobTitle
@@ -771,8 +788,8 @@
       })
       .finally(function () {
         if (timeoutId) clearTimeout(timeoutId);
-        // Turnstile tokens are single-use: always get a fresh one for the next attempt
-        resetTurnstile();
+        // Failed attempts need a fresh token. Accepted applications retire the widget.
+        if (!accepted) resetTurnstile();
         setSubmittingState(false);
       });
   }
