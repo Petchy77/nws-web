@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.8",
+  "version": "2026-12-01.9",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:11:05.496Z",
+  "updatedAt": "2026-12-01T15:13:47.572Z",
   "jobs": [
     {
       "id": "it-support",
@@ -201,44 +201,12 @@
       "id": "project-manager",
       "status": "open",
       "title": {
-        "th": "Project Manager",
-        "en": "Project Manager"
+        "th": "IT Project Manager",
+        "en": "IT Project Manager"
       },
       "summary": {
-        "th": "บริหารโครงการก่อสร้างหรืองานรื้อถอนตั้งแต่เริ่มต้นจนเสร็จสิ้น ดูแลแผนงาน ความเสี่ยง และคุณภาพงาน",
-        "en": "Manage construction or demolition projects from start to finish, overseeing schedules, risks, and work quality."
-      },
-      "duties": {
-        "th": [
-          "ดูแลและบริหารจัดการโครงการก่อสร้างหรืองานรื้อถอนตั้งแต่เริ่มต้นจนเสร็จสิ้น",
-          "จัดทำแผนการดำเนินงานและประเมินความเสี่ยงของโครงการ",
-          "ประสานงานกับทีมงานและผู้ที่เกี่ยวข้องในการดำเนินงานให้เป็นไปตามแผนงาน",
-          "ติดตามและรายงานความก้าวหน้าของโครงการ รวมถึงปัญหาที่เกิดขึ้น",
-          "ตรวจสอบคุณภาพงานและให้คำแนะนำในการพัฒนางาน"
-        ],
-        "en": [
-          "Oversee construction or demolition projects from start to completion.",
-          "Develop project plans and assess project risks.",
-          "Coordinate with teams and stakeholders to keep work on track.",
-          "Monitor and report project progress and issues.",
-          "Inspect work quality and recommend improvements."
-        ]
-      },
-      "requirements": {
-        "th": [
-          "ปริญญาตรีสาขาวิศวกรรมโยธา หรือสาขาที่เกี่ยวข้อง",
-          "อายุไม่เกิน 50 ปี",
-          "มีประสบการณ์ในตำแหน่ง Project Manager และมีประสบการณ์ในงานก่อสร้างหรืองานรื้อถอนอย่างน้อย 5 ปี",
-          "สามารถใช้ AutoCAD, Microsoft Excel และโปรแกรมที่เกี่ยวข้องกับงานก่อสร้างได้",
-          "สามารถปฏิบัติงานหลากหลายสถานที่ตามแต่ละโครงการได้"
-        ],
-        "en": [
-          "Bachelor’s degree in Civil Engineering or a related field.",
-          "Age 50 or under.",
-          "Experience as a Project Manager and at least five years of experience in construction or demolition.",
-          "Proficiency with AutoCAD, Microsoft Excel, and relevant construction software.",
-          "Able to work at different sites depending on the project."
-        ]
+        "th": "บริหารโครงการ IT สำหรับโรงงานเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ขั้นสูง เชื่อมระบบการผลิตกับระบบ IT ขององค์กร",
+        "en": "Lead IT projects in semiconductor and advanced electronics manufacturing, connecting factory systems with enterprise IT."
       },
       "benefits": {
         "th": [
@@ -260,7 +228,99 @@
       "location": {
         "th": "ปทุมธานี, ประเทศไทย",
         "en": "Pathum Thani, Thailand"
-      }
+      },
+      "sections": [
+        {
+          "heading": {
+            "th": "การศึกษาและประสบการณ์",
+            "en": "Education & Experience"
+          },
+          "items": {
+            "th": [
+              "ปริญญาตรีหรือโทด้านวิทยาการคอมพิวเตอร์ เทคโนโลยีสารสนเทศ วิศวกรรมคอมพิวเตอร์ วิศวกรรมอุตสาหการ หรือสาขาที่เกี่ยวข้อง",
+              "มีประสบการณ์ด้าน IT หรือพัฒนาซอฟต์แวร์ 5–8 ปีขึ้นไป โดยทำหน้าที่บริหารโครงการโดยตรงอย่างน้อย 3 ปี",
+              "พิจารณาเป็นพิเศษหากมีประสบการณ์ในอุตสาหกรรมการผลิตเทคโนโลยีขั้นสูง อิเล็กทรอนิกส์ เซมิคอนดักเตอร์ หรือยานยนต์"
+            ],
+            "en": [
+              "Bachelor’s or master’s degree in Computer Science, Information Technology, Computer Engineering, Industrial Engineering, or a related field.",
+              "5–8+ years of IT or software development experience, including at least three years in a dedicated project management role.",
+              "Prior experience in high-tech manufacturing, electronics, semiconductors, or automotive is strongly preferred."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ความรู้ด้านระบบการผลิตและเทคโนโลยี",
+            "en": "Manufacturing Domain & Technical Knowledge"
+          },
+          "items": {
+            "th": [
+              "เข้าใจระบบ MES, ERP เช่น SAP หรือ Oracle, WMS และการเชื่อมต่อระบบ PLM",
+              "เข้าใจการเชื่อม IT/OT โดยเชื่อมเครื่องจักรและอุปกรณ์หน้างานผ่าน IoT, เซนเซอร์, SCADA หรือ SECS/GEM เข้ากับฐานข้อมูลองค์กรเพื่อเฝ้าติดตามแบบเรียลไทม์ วิเคราะห์ข้อมูล และวางแผนบำรุงรักษาเชิงคาดการณ์",
+              "เข้าใจแนวทางความมั่นคงปลอดภัย เช่น ISO 27001 และ NIST รวมถึงการปกป้องทรัพย์สินทางปัญญา แบบชิป และข้อมูลการผลิต"
+            ],
+            "en": [
+              "Strong understanding of MES, ERP such as SAP or Oracle, WMS, and PLM integration.",
+              "Knowledge of IT/OT convergence using IoT, sensors, SCADA, or SECS/GEM to connect shop-floor equipment to enterprise databases for real-time monitoring, analytics, and predictive maintenance.",
+              "Understanding of industrial cybersecurity practices such as ISO 27001 and NIST, and strict intellectual property safeguards for chip designs and manufacturing data."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ทักษะการบริหารโครงการ",
+            "en": "Project Management Skills"
+          },
+          "items": {
+            "th": [
+              "ใช้ Waterfall สำหรับโครงสร้างพื้นฐาน การจัดตั้งโรงงาน และติดตั้งฮาร์ดแวร์ และใช้ Agile หรือ Scrum สำหรับพัฒนาซอฟต์แวร์และแอปพลิเคชันภายใน",
+              "บริหารผู้ขายและผู้ติดตั้งระบบจากภายนอก พร้อมประสานงานกับวิศวกรกระบวนการ วิศวกรเครื่องจักร ทีมซ่อมบำรุง และผู้บริหารระดับโลก",
+              "ควบคุมงบประมาณและลดความเสี่ยงด้านปฏิบัติการ โดยเฉพาะการป้องกันสายการผลิตและการทดสอบเซมิคอนดักเตอร์หยุดโดยไม่คาดคิด"
+            ],
+            "en": [
+              "Proficiency in Waterfall for infrastructure rollouts, new plant setups, and hardware installations, and Agile or Scrum for internal software development.",
+              "Proven ability to manage third-party vendors and integrators and collaborate with process engineers, equipment engineers, maintenance teams, and global executives.",
+              "Control project budgets and mitigate operational risks, especially unplanned production downtime in semiconductor fabrication and testing."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ใบรับรองที่พิจารณาเป็นพิเศษ",
+            "en": "Preferred Certifications"
+          },
+          "items": {
+            "th": [
+              "PMP หรือ PRINCE2 สำหรับการบริหารโครงการ",
+              "CSM หรือ PMI-ACP สำหรับการทำงานแบบ Agile",
+              "ITIL สำหรับการจัดการบริการ IT"
+            ],
+            "en": [
+              "PMP or PRINCE2 for project management.",
+              "CSM or PMI-ACP for Agile environments.",
+              "ITIL for IT service management."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ภาษาและทักษะการทำงาน",
+            "en": "Language & Soft Skills"
+          },
+          "items": {
+            "th": [
+              "สื่อสารภาษาอังกฤษได้คล่องทั้งพูดและเขียน เพื่อประสานงานกับทีมระดับภูมิภาคและระดับโลกเป็นประจำ",
+              "หากสื่อสารภาษาจีนกลางหรือภาษาญี่ปุ่นได้จะพิจารณาเป็นพิเศษ",
+              "แก้ปัญหาได้ดี ปรับตัวไว และรับมือกับสภาพแวดล้อมการผลิตที่ดำเนินงานตลอด 24 ชั่วโมงได้"
+            ],
+            "en": [
+              "Fluent spoken and written English for daily collaboration with regional and global teams.",
+              "Mandarin Chinese or Japanese proficiency is a strong advantage.",
+              "Strong problem-solving skills, adaptability, and resilience in a fast-paced, 24/7 manufacturing environment."
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "software-tester",

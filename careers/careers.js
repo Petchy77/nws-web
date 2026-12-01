@@ -461,6 +461,9 @@
       appendJobList(job.overview, "รายละเอียด", "Job overview");
       appendJobList(job.duties, "หน้าที่รับผิดชอบ", "Responsibilities");
       appendJobList(job.requirements, "คุณสมบัติ", "Qualifications");
+      (job.sections || []).forEach(function (section) {
+        appendJobList(section.items, section.heading.th, section.heading.en);
+      });
       appendJobList(job.benefits, "สวัสดิการ", "Benefits");
       if (details.childElementCount) card.appendChild(details);
 
