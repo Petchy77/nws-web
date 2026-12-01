@@ -455,14 +455,13 @@
           ["เบอร์โทรบริษัท", "Company phone", company.phone, "tel:" + company.telephone]
         ]);
       }
-      var summary = document.createElement("p");
-      summary.className = "job-summary";
-      summary.appendChild(bilingualSpan(job.summary.th, job.summary.en));
-      card.appendChild(summary);
-
-      if (meta.childElementCount) card.appendChild(meta);
-
       if (!selectedJob) {
+        var summary = document.createElement("p");
+        summary.className = "job-summary";
+        summary.appendChild(bilingualSpan(job.summary.th, job.summary.en));
+        card.appendChild(summary);
+        if (meta.childElementCount) card.appendChild(meta);
+
         var link = document.createElement("a");
         link.className = "job-detail-link";
         link.href = "/careers/?job=" + encodeURIComponent(job.id) + "#jobs-grid";
