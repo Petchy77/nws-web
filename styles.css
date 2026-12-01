@@ -561,7 +561,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .jobs-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   scroll-margin-top: 110px;
 }
@@ -743,10 +743,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 @media (max-width: 900px) {
-  .jobs-grid { grid-template-columns: 1fr; }
+  .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
+  .jobs-grid { grid-template-columns: minmax(0, 1fr); }
   .section, .section-alt { padding: 48px 0; }
   .section-title { font-size: 26px; }
   .hero h1 { font-size: 30px; }

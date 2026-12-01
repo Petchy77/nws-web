@@ -1,13 +1,19 @@
 {
-  "version": "2026-12-01.7",
+  "version": "2026-12-01.8",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:01:29.937Z",
+  "updatedAt": "2026-12-01T15:11:05.496Z",
   "jobs": [
     {
       "id": "it-support",
       "status": "open",
-      "employmentType": { "th": "Full-time", "en": "Full-time" },
-      "location": { "th": "ปทุมธานี, ประเทศไทย", "en": "Pathum Thani, Thailand" },
+      "employmentType": {
+        "th": "Full-time",
+        "en": "Full-time"
+      },
+      "location": {
+        "th": "ปทุมธานี, ประเทศไทย",
+        "en": "Pathum Thani, Thailand"
+      },
       "title": {
         "th": "IT Support",
         "en": "IT Support"
@@ -95,8 +101,14 @@
     {
       "id": "application-support",
       "status": "open",
-      "employmentType": { "th": "Full-time", "en": "Full-time" },
-      "location": { "th": "ปทุมธานี, ประเทศไทย", "en": "Pathum Thani, Thailand" },
+      "employmentType": {
+        "th": "Full-time",
+        "en": "Full-time"
+      },
+      "location": {
+        "th": "ปทุมธานี, ประเทศไทย",
+        "en": "Pathum Thani, Thailand"
+      },
       "title": {
         "th": "Application Support",
         "en": "Application Support"
@@ -240,7 +252,82 @@
           "Performance bonus"
         ]
       },
-      "closesAt": null
+      "closesAt": null,
+      "employmentType": {
+        "th": "Full-time",
+        "en": "Full-time"
+      },
+      "location": {
+        "th": "ปทุมธานี, ประเทศไทย",
+        "en": "Pathum Thani, Thailand"
+      }
+    },
+    {
+      "id": "software-tester",
+      "status": "open",
+      "title": {
+        "th": "Software Tester",
+        "en": "Software Tester"
+      },
+      "summary": {
+        "th": "วางแผนและทดสอบซอฟต์แวร์ ออกแบบกรณีทดสอบ และรายงานข้อบกพร่อง",
+        "en": "Plan and execute software tests, design test cases, and report defects."
+      },
+      "duties": {
+        "th": [
+          "ทบทวนข้อกำหนดของซอฟต์แวร์",
+          "จัดทำและทบทวนแผนการทดสอบ",
+          "จัดทำและออกแบบกรณีทดสอบและสคริปต์ทดสอบ",
+          "ดำเนินการทดสอบตามแผน",
+          "บันทึกและรายงานข้อบกพร่อง",
+          "จัดทำรายงานผลการทดสอบ"
+        ],
+        "en": [
+          "Review software requirements.",
+          "Prepare and review test plans.",
+          "Design and create test cases and test scripts.",
+          "Execute tests.",
+          "Document and report defects.",
+          "Prepare test reports."
+        ]
+      },
+      "requirements": {
+        "th": [
+          "มีประสบการณ์ด้าน Software Testing 1–2 ปี",
+          "ยินดีรับนักศึกษาจบใหม่ที่มีประสบการณ์ด้านการทดสอบ",
+          "จัดเตรียมกรณีทดสอบและข้อมูลทดสอบ พร้อมหารือกับผู้เกี่ยวข้องได้",
+          "หากมีประสบการณ์ด้าน Manual Testing, System Testing, Integration Testing หรือ User Acceptance Testing จะพิจารณาเป็นพิเศษ",
+          "สื่อสารภาษาอังกฤษได้ดีถึงคล่องแคล่ว"
+        ],
+        "en": [
+          "1–2 years of software testing experience.",
+          "Recent graduates with testing experience are welcome.",
+          "Able to prepare test cases and test data and discuss them with stakeholders.",
+          "Experience in manual, system, integration, or user acceptance testing is a plus.",
+          "Good to fluent English communication skills."
+        ]
+      },
+      "benefits": {
+        "th": [
+          "ประกันสุขภาพ",
+          "ค่าตอบแทนพิเศษ",
+          "เงินโบนัสตามผลงาน"
+        ],
+        "en": [
+          "Health insurance",
+          "Additional compensation",
+          "Performance bonus"
+        ]
+      },
+      "closesAt": null,
+      "employmentType": {
+        "th": "Full-time",
+        "en": "Full-time"
+      },
+      "location": {
+        "th": "ปทุมธานี, ประเทศไทย",
+        "en": "Pathum Thani, Thailand"
+      }
     }
   ]
 }
