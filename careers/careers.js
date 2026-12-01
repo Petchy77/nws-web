@@ -5,7 +5,7 @@
   var rules = window.NWSCareersRules;
   if (!rules) return;
 
-  var REQUEST_TIMEOUT_MS = 20000;
+  var REQUEST_TIMEOUT_MS = 90000; // resumes up to 10 MB on slow connections
   var MESSAGES = {
     APPLICATION_ACCEPTED: {
       th: "ได้รับใบสมัครของคุณเพื่อดำเนินการแล้ว",
@@ -76,20 +76,28 @@
       en: "Please enter a valid mobile number (9–15 digits)."
     },
     RESUME_REQUIRED: {
-      th: "กรุณาแนบไฟล์เรซูเม่ PDF",
-      en: "Please attach your PDF resume."
+      th: "กรุณาแนบไฟล์เรซูเม่ (PDF, DOCX หรือ DOC)",
+      en: "Please attach your resume (PDF, DOCX or DOC)."
     },
     RESUME_EMPTY: {
-      th: "ไฟล์ที่แนบว่างเปล่า กรุณาเลือกไฟล์ PDF ที่สมบูรณ์",
-      en: "The attached file is empty. Please choose a valid PDF file."
+      th: "ไฟล์ที่แนบว่างเปล่า กรุณาเลือกไฟล์ที่สมบูรณ์",
+      en: "The attached file is empty. Please choose a complete file."
     },
     RESUME_TOO_LARGE: {
-      th: "ไฟล์เรซูเม่มีขนาดเกิน 2 MiB กรุณาลดขนาดไฟล์แล้วลองใหม่",
-      en: "The resume file exceeds 2 MiB. Please compress it and try again."
+      th: "ไฟล์เรซูเม่มีขนาดเกิน 10 MB กรุณาลดขนาดไฟล์แล้วลองใหม่",
+      en: "The resume file exceeds 10 MB. Please reduce its size and try again."
     },
     RESUME_INVALID_TYPE: {
-      th: "รองรับเฉพาะไฟล์ PDF (.pdf) ที่เปิดอ่านได้ถูกต้องเท่านั้น",
-      en: "Only valid, readable PDF (.pdf) files are supported."
+      th: "รองรับเฉพาะไฟล์ PDF, DOCX หรือ DOC ที่เปิดอ่านได้ถูกต้องเท่านั้น",
+      en: "Only valid PDF, DOCX or DOC files are supported."
+    },
+    RESUME_HAS_MACROS: {
+      th: "ไฟล์ Word นี้มีมาโคร (macro) ระบบไม่รับเพื่อความปลอดภัย กรุณาบันทึกเป็น PDF หรือ DOCX แบบไม่มีมาโครแล้วแนบใหม่",
+      en: "This Word file contains macros and can't be accepted for security reasons. Please save it as PDF or a macro-free DOCX and attach it again."
+    },
+    BIRTH_DATE_TOO_YOUNG: {
+      th: "ผู้สมัครต้องมีอายุอย่างน้อย 18 ปีบริบูรณ์ กรุณาตรวจสอบวันเกิด (ปี ค.ศ.)",
+      en: "Applicants must be at least 18 years old. Please check your date of birth."
     },
     RATE_LIMITED: {
       th: "ส่งคำขอบ่อยเกินกำหนด กรุณารอสักครู่แล้วลองใหม่อีกครั้ง",
@@ -546,7 +554,7 @@
     fileInfoEl.classList.remove("is-invalid");
     if (!file) return;
 
-    var check = rules.validatePdfMetadata({
+    var check = rules.validateResumeMetadata({
       name: file.name,
       type: file.type,
       size: file.size
@@ -642,7 +650,7 @@
       return;
     }
 
-    var fileCheck = rules.validatePdfMetadata(
+    var fileCheck = rules.validateResumeMetadata(
       selectedFile
         ? { name: selectedFile.name, type: selectedFile.type, size: selectedFile.size }
         : null
@@ -658,6 +666,40 @@
       return;
     }
 
+    // Check the file content before uploading (the server checks again).
+    setSubmittingState(true);
+    readFileBytes(selectedFile)
+      .then(function (bytes) {
+        return rules.validateResumeDocument(bytes, fileCheck.kind);
+      })
+      .then(function (contentCheck) {
+        if (!contentCheck.ok) {
+          setSubmittingState(false);
+          showFeedback("is-error", contentCheck.messageCode);
+          resumeEl.focus();
+          return;
+        }
+        sendApplication(fieldCheck, selectedFile, apiUrl);
+      })
+      .catch(function () {
+        setSubmittingState(false);
+        showFeedback("is-error", "RESUME_INVALID_TYPE");
+      });
+  });
+
+  function readFileBytes(file) {
+    if (typeof file.arrayBuffer === "function") {
+      return file.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+    }
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(new Uint8Array(reader.result)); };
+      reader.onerror = function () { reject(reader.error); };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  function sendApplication(fieldCheck, selectedFile, apiUrl) {
     var formData = new FormData();
     Object.keys(fieldCheck.data).forEach(function (key) {
       formData.append(key, fieldCheck.data[key]);
@@ -723,10 +765,15 @@
         resetTurnstile();
         setSubmittingState(false);
       });
-  });
+  }
 
   renderEducationOptions();
   syncSelectOptionLabels();
-  birthDateEl.max = todayInBangkok();
+  // Date picker range: age 18–80
+  var today = todayInBangkok();
+  var thisYear = Number(today.slice(0, 4));
+  birthDateEl.max = (thisYear - rules.MIN_APPLICANT_AGE) + today.slice(4);
+  birthDateEl.min = (thisYear - rules.MAX_APPLICANT_AGE) + today.slice(4);
+  resumeEl.setAttribute("accept", rules.RESUME_ACCEPT);
   loadJobs();
 })();

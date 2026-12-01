@@ -4,7 +4,11 @@
 //
 // POST /api/apply   multipart/form-data
 //   jobId, firstName, lastName, birthDate, education, major, email, phone,
-//   turnstileToken, resume (PDF)
+//   turnstileToken, resume (PDF, DOCX or DOC, max 10 MB)
+//
+// Resumes up to 3 MB are attached inline (sendMail). Larger files go through a
+// draft + attachment upload session, which needs the "Application Mail.ReadWrite"
+// role scoped to the candidate mailbox in addition to "Application Mail.Send".
 //
 // Secrets (wrangler secret put): TURNSTILE_SECRET, GRAPH_CLIENT_SECRET
 // Vars (wrangler.toml): GRAPH_TENANT_ID, GRAPH_CLIENT_ID, MAIL_FROM, MAIL_TO, JOBS_URL
@@ -13,6 +17,8 @@ import rules from "../careers/careers-rules.js";
 
 const ALLOWED_ORIGINS = ["https://nwsthai.com", "https://www.nwsthai.com", "http://localhost:4173"];
 const GRAPH_TIMEOUT_MS = 15000;
+const INLINE_ATTACHMENT_MAX = 3 * 1024 * 1024; // Graph limit for attachments sent in one request
+const UPLOAD_CHUNK_BYTES = 10 * 320 * 1024; // 3.125 MiB, under the 4 MB per-request limit
 
 export default {
   async fetch(request, env) {
@@ -86,23 +92,24 @@ export default {
       jobTitle = job.title;
     }
 
-    // 7. Resume: metadata, then real PDF bytes
+    // 7. Resume: metadata, then the real file content
     const resume = form.get("resume");
     if (!resume || typeof resume === "string") return fail(400, "RESUME_REQUIRED");
-    const meta = rules.validatePdfMetadata({ name: resume.name, type: resume.type, size: resume.size });
+    const meta = rules.validateResumeMetadata({ name: resume.name, type: resume.type, size: resume.size });
     if (!meta.ok) return fail(meta.status, meta.messageCode);
     const bytes = new Uint8Array(await resume.arrayBuffer());
-    if (bytes.length > rules.MAX_RESUME_BYTES) return fail(413, "RESUME_TOO_LARGE");
-    if (!rules.isPdfMagicBytes(bytes)) return fail(415, "RESUME_INVALID_TYPE");
-    const pdf = await rules.validatePdfDocument(bytes);
-    if (!pdf.ok) return fail(415, "RESUME_INVALID_TYPE");
+    const content = await rules.validateResumeDocument(bytes, meta.kind);
+    if (!content.ok) {
+      return fail(content.messageCode === "RESUME_TOO_LARGE" ? 413 : 415, content.messageCode);
+    }
 
     // 8. Send to the recruitment mailbox
     const education = rules.findEducationLevel(data.education);
     // Thai characters are stripped by the sanitizer, so prefix the reference ID to keep names unique.
-    const fileName = rules.sanitizePdfFilename(`${referenceId}-${resume.name}`);
-    const message = buildMessage(env, { referenceId, data, jobTitle, education, fileName, bytes });
-    const sent = await sendMail(env, message);
+    const fileName = rules.sanitizeResumeFilename(`${referenceId}-${resume.name}`, meta.kind);
+    const contentType = rules.RESUME_TYPES[meta.kind].contentType;
+    const message = buildMessage(env, { referenceId, data, jobTitle, education, fileName });
+    const sent = await sendMail(env, message, { name: fileName, contentType, bytes });
     if (sent === "uncertain") return fail(504, "EMAIL_DELIVERY_UNCERTAIN");
     if (sent !== "ok") return fail(502, "EMAIL_DELIVERY_UNAVAILABLE");
 
@@ -154,8 +161,8 @@ async function getGraphToken(env) {
   return out.access_token;
 }
 
-// Returns "ok", "failed" (not sent), or "uncertain" (timed out after the request went out).
-async function sendMail(env, message) {
+// Returns "ok", "failed" (not sent), or "uncertain" (timed out after the send request went out).
+async function sendMail(env, message, file) {
   let token;
   try {
     token = await getGraphToken(env);
@@ -163,28 +170,112 @@ async function sendMail(env, message) {
     console.log("graph token error", String(e));
     return "failed";
   }
+  const mailbox = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.MAIL_FROM || "candidate@nwsthai.com")}`;
+  const auth = { authorization: `Bearer ${token}` };
+
+  if (file.bytes.length <= INLINE_ATTACHMENT_MAX) {
+    const inline = {
+      ...message,
+      attachments: [
+        {
+          "@odata.type": "#microsoft.graph.fileAttachment",
+          name: file.name,
+          contentType: file.contentType,
+          contentBytes: toBase64(file.bytes),
+        },
+      ],
+    };
+    return graphSend(`${mailbox}/sendMail`, auth, { message: inline, saveToSentItems: false });
+  }
+
+  // Large file: draft -> upload session -> send
+  let draftId = "";
+  try {
+    const draftRes = await timedFetch(`${mailbox}/messages`, {
+      method: "POST",
+      headers: { ...auth, "content-type": "application/json" },
+      body: JSON.stringify(message),
+    });
+    if (!draftRes.ok) {
+      console.log("graph draft error", draftRes.status, await draftRes.text());
+      return "failed";
+    }
+    draftId = (await draftRes.json()).id;
+
+    const sessionRes = await timedFetch(`${mailbox}/messages/${encodeURIComponent(draftId)}/attachments/createUploadSession`, {
+      method: "POST",
+      headers: { ...auth, "content-type": "application/json" },
+      body: JSON.stringify({
+        AttachmentItem: { attachmentType: "file", name: file.name, size: file.bytes.length, contentType: file.contentType },
+      }),
+    });
+    if (!sessionRes.ok) throw new Error("upload session " + sessionRes.status + " " + (await sessionRes.text()));
+    const { uploadUrl } = await sessionRes.json();
+
+    for (let start = 0; start < file.bytes.length; start += UPLOAD_CHUNK_BYTES) {
+      const chunk = file.bytes.subarray(start, Math.min(start + UPLOAD_CHUNK_BYTES, file.bytes.length));
+      const end = start + chunk.length - 1;
+      const putRes = await timedFetch(uploadUrl, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/octet-stream",
+          "content-range": `bytes ${start}-${end}/${file.bytes.length}`,
+        },
+        body: chunk,
+      });
+      if (!putRes.ok) throw new Error("upload chunk " + putRes.status + " " + (await putRes.text()));
+    }
+  } catch (e) {
+    console.log("graph large attachment error", String(e));
+    if (draftId) await deleteDraft(mailbox, auth, draftId);
+    return "failed";
+  }
+
+  const sent = await graphSend(`${mailbox}/messages/${encodeURIComponent(draftId)}/send`, auth, null);
+  if (sent === "failed") await deleteDraft(mailbox, auth, draftId);
+  return sent;
+}
+
+async function graphSend(url, auth, body) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), GRAPH_TIMEOUT_MS);
   try {
-    const from = env.MAIL_FROM || "candidate@nwsthai.com";
-    const res = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`, {
+    const res = await fetch(url, {
       method: "POST",
-      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-      body: JSON.stringify({ message, saveToSentItems: false }),
+      headers: body ? { ...auth, "content-type": "application/json" } : { ...auth, "content-length": "0" },
+      body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });
     if (res.status === 202) return "ok";
-    console.log("graph sendMail error", res.status, await res.text());
+    console.log("graph send error", res.status, await res.text());
     return "failed";
   } catch (e) {
-    console.log("graph sendMail exception", String(e));
+    console.log("graph send exception", String(e));
     return controller.signal.aborted ? "uncertain" : "failed";
   } finally {
     clearTimeout(timer);
   }
 }
 
-function buildMessage(env, { referenceId, data, jobTitle, education, fileName, bytes }) {
+async function timedFetch(url, init) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), GRAPH_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function deleteDraft(mailbox, auth, id) {
+  try {
+    await timedFetch(`${mailbox}/messages/${encodeURIComponent(id)}`, { method: "DELETE", headers: auth });
+  } catch (e) {
+    console.log("graph draft cleanup failed", String(e));
+  }
+}
+
+function buildMessage(env, { referenceId, data, jobTitle, education, fileName }) {
   const fullName = `${data.firstName} ${data.lastName}`;
   const submitted = new Intl.DateTimeFormat("th-TH", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(new Date());
   const rows = [
@@ -212,14 +303,6 @@ ${rows.map(([k, v]) => `<tr><th align="left" style="background:#f8fafc;border:1p
     body: { contentType: "HTML", content: html },
     toRecipients: [{ emailAddress: { address: env.MAIL_TO || "candidate@nwsthai.com" } }],
     replyTo: [{ emailAddress: { address: data.email, name: fullName } }],
-    attachments: [
-      {
-        "@odata.type": "#microsoft.graph.fileAttachment",
-        name: fileName,
-        contentType: "application/pdf",
-        contentBytes: toBase64(bytes),
-      },
-    ],
   };
 }
 

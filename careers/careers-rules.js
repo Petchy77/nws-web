@@ -10,8 +10,19 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  var MAX_RESUME_BYTES = 2 * 1024 * 1024; // 2 MiB
-  var MAX_REQUEST_BYTES = MAX_RESUME_BYTES + 256 * 1024; // 2 MiB PDF + form fields + multipart overhead
+  var MAX_RESUME_BYTES = 10 * 1024 * 1024; // 10 MB
+  var MAX_REQUEST_BYTES = MAX_RESUME_BYTES + 256 * 1024; // resume + form fields + multipart overhead
+
+  // Accepted resume formats: extension -> allowed browser MIME types ("" and octet-stream are also allowed)
+  var RESUME_TYPES = {
+    pdf: { mime: ["application/pdf"], contentType: "application/pdf" },
+    docx: {
+      mime: ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+      contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    doc: { mime: ["application/msword"], contentType: "application/msword" }
+  };
+  var RESUME_ACCEPT = ".pdf,.docx,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
   var MAX_JOB_ID_LENGTH = 80;
   var MAX_NAME_LENGTH = 120;
   var MAX_EMAIL_LENGTH = 254;
@@ -83,7 +94,7 @@
     { value: "doctorate", th: "ปริญญาเอก", en: "Doctorate" }
   ];
 
-  var MIN_APPLICANT_AGE = 15;
+  var MIN_APPLICANT_AGE = 18;
   var MAX_APPLICANT_AGE = 80;
 
   function findEducationLevel(value) {
@@ -97,17 +108,30 @@
     return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
   }
 
-  // birthDate must be YYYY-MM-DD and give an age between MIN and MAX years.
-  function isValidBirthDate(value, nowMs) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-    if (!m) return false;
-    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
-    var date = new Date(Date.UTC(y, mo - 1, d));
-    if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return false;
-    var now = new Date(typeof nowMs === "number" && Number.isFinite(nowMs) ? nowMs : Date.now());
+  // Age in whole years on the given date (Asia/Bangkok calendar is close enough at day precision).
+  function ageOn(y, mo, d, now) {
     var age = now.getUTCFullYear() - y;
     if (now.getUTCMonth() + 1 < mo || (now.getUTCMonth() + 1 === mo && now.getUTCDate() < d)) age -= 1;
-    return age >= MIN_APPLICANT_AGE && age <= MAX_APPLICANT_AGE;
+    return age;
+  }
+
+  // Returns null when birthDate (YYYY-MM-DD) is valid, otherwise a message code.
+  function checkBirthDate(value, nowMs) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) return "BIRTH_DATE_INVALID";
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var date = new Date(Date.UTC(y, mo - 1, d));
+    if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return "BIRTH_DATE_INVALID";
+    var now = new Date(typeof nowMs === "number" && Number.isFinite(nowMs) ? nowMs : Date.now() + 7 * 3600 * 1000);
+    var age = ageOn(y, mo, d, now);
+    if (age < 0) return "BIRTH_DATE_INVALID";
+    if (age < MIN_APPLICANT_AGE) return "BIRTH_DATE_TOO_YOUNG";
+    if (age > MAX_APPLICANT_AGE) return "BIRTH_DATE_INVALID";
+    return null;
+  }
+
+  function isValidBirthDate(value, nowMs) {
+    return checkBirthDate(value, nowMs) === null;
   }
 
   function validateApplicantFields(fields, nowMs) {
@@ -132,8 +156,9 @@
     if (!birthDate) {
       return { ok: false, status: 400, messageCode: "BIRTH_DATE_REQUIRED", field: "birthDate" };
     }
-    if (!isValidBirthDate(birthDate, nowMs)) {
-      return { ok: false, status: 400, messageCode: "BIRTH_DATE_INVALID", field: "birthDate" };
+    var birthDateError = checkBirthDate(birthDate, nowMs);
+    if (birthDateError) {
+      return { ok: false, status: 400, messageCode: birthDateError, field: "birthDate" };
     }
     if (!findEducationLevel(education)) {
       return { ok: false, status: 400, messageCode: "EDUCATION_REQUIRED", field: "education" };
@@ -1337,10 +1362,17 @@
     return validatePageTree(resolvedObjects, rootRef);
   }
 
-  function sanitizePdfFilename(rawName) {
+  function resumeExtension(name) {
+    var m = /\.([A-Za-z0-9]+)$/.exec(typeof name === "string" ? name.trim() : "");
+    var ext = m ? m[1].toLowerCase() : "";
+    return Object.prototype.hasOwnProperty.call(RESUME_TYPES, ext) ? ext : "";
+  }
+
+  function sanitizeResumeFilename(rawName, kind) {
+    var ext = kind || resumeExtension(rawName) || "pdf";
     var name = typeof rawName === "string" ? rawName : "";
     name = name.replace(/\\/g, "/").split("/").pop() || "";
-    name = name.replace(/\.pdf$/i, "");
+    name = name.replace(/\.[A-Za-z0-9]+$/, "");
     name = name
       .replace(/[\u0000-\u001f\u007f]/g, "")
       .replace(/[^A-Za-z0-9._-]+/g, "-")
@@ -1350,14 +1382,19 @@
     if (!name) {
       name = "resume";
     }
-    var maxBaseLen = MAX_FILENAME_LENGTH - 4;
+    var maxBaseLen = MAX_FILENAME_LENGTH - (ext.length + 1);
     if (name.length > maxBaseLen) {
       name = name.slice(0, maxBaseLen).replace(/[._-]+$/g, "") || "resume";
     }
-    return name + ".pdf";
+    return name + "." + ext;
   }
 
-  function validatePdfMetadata(fileInfo) {
+  function sanitizePdfFilename(rawName) {
+    return sanitizeResumeFilename(rawName, "pdf");
+  }
+
+  // Checks name, browser MIME type and size. On success returns { ok: true, kind: "pdf" | "docx" | "doc" }.
+  function validateResumeMetadata(fileInfo) {
     if (!fileInfo) {
       return { ok: false, status: 400, messageCode: "RESUME_REQUIRED", field: "resume" };
     }
@@ -1374,12 +1411,78 @@
     if (size > MAX_RESUME_BYTES) {
       return { ok: false, status: 413, messageCode: "RESUME_TOO_LARGE", field: "resume" };
     }
-    var hasPdfExt = /\.pdf$/i.test(name);
-    var mimeAcceptable = type === "" || type === "application/pdf" || type === "application/octet-stream";
-    if (!hasPdfExt || !mimeAcceptable) {
+    var kind = resumeExtension(name);
+    var mimeAcceptable =
+      kind && (type === "" || type === "application/octet-stream" || RESUME_TYPES[kind].mime.indexOf(type) !== -1);
+    if (!kind || !mimeAcceptable) {
       return { ok: false, status: 415, messageCode: "RESUME_INVALID_TYPE", field: "resume" };
     }
-    return { ok: true };
+    return { ok: true, kind: kind };
+  }
+
+  function validatePdfMetadata(fileInfo) {
+    var res = validateResumeMetadata(fileInfo);
+    if (res.ok && res.kind !== "pdf") {
+      return { ok: false, status: 415, messageCode: "RESUME_INVALID_TYPE", field: "resume" };
+    }
+    return res;
+  }
+
+  function startsWithBytes(bytes, sig) {
+    if (!bytes || bytes.length < sig.length) return false;
+    for (var i = 0; i < sig.length; i += 1) {
+      if (bytes[i] !== sig[i]) return false;
+    }
+    return true;
+  }
+
+  // Finds an ASCII (or UTF-16LE when wide=true) string anywhere in the bytes.
+  function containsText(bytes, text, wide) {
+    var step = wide ? 2 : 1;
+    var n = text.length * step;
+    outer: for (var i = 0; i + n <= bytes.length; i += 1) {
+      for (var j = 0; j < text.length; j += 1) {
+        if (bytes[i + j * step] !== text.charCodeAt(j)) continue outer;
+        if (wide && bytes[i + j * step + 1] !== 0) continue outer;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  // Content check that the bytes really are the claimed format. Word files with macros are refused.
+  // Returns { ok: true } or { ok: false, messageCode }.
+  async function validateResumeDocument(bytes, kind) {
+    if (!bytes || bytes.length === 0) return { ok: false, messageCode: "RESUME_EMPTY" };
+    if (bytes.length > MAX_RESUME_BYTES) return { ok: false, messageCode: "RESUME_TOO_LARGE" };
+
+    if (kind === "pdf") {
+      if (!isPdfMagicBytes(bytes)) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+      var pdf = await validatePdfDocument(bytes);
+      return pdf.ok ? { ok: true } : { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+    }
+
+    if (kind === "docx") {
+      // ZIP container whose file list (stored uncompressed) includes the Word main part.
+      if (!startsWithBytes(bytes, [0x50, 0x4b, 0x03, 0x04])) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+      if (!containsText(bytes, "word/document.xml", false)) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+      if (containsText(bytes, "vbaProject.bin", false)) return { ok: false, messageCode: "RESUME_HAS_MACROS" };
+      return { ok: true };
+    }
+
+    if (kind === "doc") {
+      // OLE compound file holding a "WordDocument" stream; directory names are UTF-16LE.
+      if (!startsWithBytes(bytes, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1])) {
+        return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+      }
+      if (!containsText(bytes, "WordDocument", true)) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+      if (containsText(bytes, "Macros", true) || containsText(bytes, "_VBA_PROJECT", true)) {
+        return { ok: false, messageCode: "RESUME_HAS_MACROS" };
+      }
+      return { ok: true };
+    }
+
+    return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
   }
 
   return {
@@ -1401,6 +1504,14 @@
     findOpenJobById: findOpenJobById,
     validateApplicantFields: validateApplicantFields,
     validatePdfMetadata: validatePdfMetadata,
+    validateResumeMetadata: validateResumeMetadata,
+    validateResumeDocument: validateResumeDocument,
+    sanitizeResumeFilename: sanitizeResumeFilename,
+    RESUME_TYPES: RESUME_TYPES,
+    RESUME_ACCEPT: RESUME_ACCEPT,
+    MIN_APPLICANT_AGE: MIN_APPLICANT_AGE,
+    MAX_APPLICANT_AGE: MAX_APPLICANT_AGE,
+    checkBirthDate: checkBirthDate,
     isPdfMagicBytes: isPdfMagicBytes,
     validatePdfStructure: validatePdfStructure,
     validatePdfDocument: validatePdfDocument,

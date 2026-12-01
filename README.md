@@ -50,7 +50,7 @@ Then set `EMMY_ENDPOINT = "https://nws-emmy.<subdomain>.workers.dev/api/chat"` i
 
 ## Careers applications
 
-`/careers/` shows open jobs from `careers/jobs.json` and an application form: position (or "general application" when nothing is open), first name, last name, date of birth, highest education, field of study, email, mobile, PDF resume (max 2 MiB) and a Cloudflare Turnstile check. Validation rules are shared by the page and the API in `careers/careers-rules.js`.
+`/careers/` shows open jobs from `careers/jobs.json` and an application form: position (or "general application" when nothing is open), first name, last name, date of birth (age 18–80), highest education, field of study, email, mobile, resume (PDF, DOCX or DOC, max 10 MB; Word files with macros are refused) and a Cloudflare Turnstile check. Validation rules are shared by the page and the API in `careers/careers-rules.js`.
 
 The form posts to the `nws-careers` Cloudflare Worker (`worker-careers/`), which checks Turnstile, rate-limits (5 per minute per IP), validates the fields and the PDF, and emails the application with the resume attached to **candidate@nwsthai.com** through Microsoft Graph. Reply in Outlook goes straight to the applicant. Nothing is stored.
 
@@ -67,7 +67,9 @@ The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` m
    New-ServicePrincipal -AppId <CLIENT_ID> -ObjectId <OBJECT_ID> -DisplayName "NWS Careers Mailer"
    New-ManagementScope -Name "NWS Careers Mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'candidate@nwsthai.com'"
    New-ManagementRoleAssignment -App <CLIENT_ID> -Role "Application Mail.Send" -CustomResourceScope "NWS Careers Mailbox"
-   Test-ServicePrincipalAuthorization -Identity <CLIENT_ID> -Resource candidate@nwsthai.com   # InScope = True
+   # Resumes over 3 MB are sent via draft + upload session, which also needs:
+   New-ManagementRoleAssignment -App <CLIENT_ID> -Role "Application Mail.ReadWrite" -CustomResourceScope "NWS Careers Mailbox"
+   Test-ServicePrincipalAuthorization -Identity <CLIENT_ID> -Resource candidate@nwsthai.com   # InScope = True for both roles
    ```
 
 4. **Deploy the Worker**: put the tenant and client IDs in `worker-careers/wrangler.toml`, then:
