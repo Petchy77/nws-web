@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.3",
+  "version": "2026-12-01.4",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T21:50:35+07:00",
+  "updatedAt": "2026-12-01T15:01:29.937Z",
   "jobs": [
     {
       "id": "it-support",
@@ -14,13 +14,168 @@
         "th": "เงินเดือน 20,000 บาทต่อเดือน ดูแลและแก้ไขปัญหาคอมพิวเตอร์ ซอฟต์แวร์ และเครือข่ายเบื้องต้นให้ผู้ใช้งาน",
         "en": "Salary: THB 20,000 per month. Help users troubleshoot computers, software, and basic network issues."
       },
+      "overview": {
+        "th": [
+          "จำนวน 1 อัตรา",
+          "วันทำงาน: จันทร์ – ศุกร์",
+          "เวลาทำงาน: 08:00 – 17:00 น."
+        ],
+        "en": [
+          "1 opening",
+          "Working days: Monday–Friday",
+          "Working hours: 08:00–17:00"
+        ]
+      },
       "duties": {
-        "th": ["วิเคราะห์และแก้ปัญหาฮาร์ดแวร์ ซอฟต์แวร์ และเครือข่ายเบื้องต้น", "ติดตั้งและอัปเดตอุปกรณ์และโปรแกรมสำหรับผู้ใช้งาน", "ช่วยเหลือผู้ใช้งานทางโทรศัพท์และแบบรีโมต พร้อมบันทึกและติดตามงานผ่านระบบ Ticket"],
-        "en": ["Diagnose and troubleshoot hardware, software, and basic network issues.", "Install and update user devices and applications.", "Support users by phone and remotely, and track issues through the ticketing system."]
+        "th": [
+          "แก้ไขปัญหา Hardware, Software และ Network เบื้องต้น",
+          "วิเคราะห์สาเหตุและแก้ไขปัญหา IT เบื้องต้น",
+          "ติดตั้งและอัปเกรดฮาร์ดแวร์และซอฟต์แวร์คอมพิวเตอร์",
+          "ให้บริการ Call Support และ Remote Support แก่ผู้ใช้งาน",
+          "ประสานงานแก้ไขปัญหาผ่านระบบ E-mail และ Ticket",
+          "ปฏิบัติงานอื่น ๆ ตามที่หัวหน้างานมอบหมาย"
+        ],
+        "en": [
+          "Troubleshoot basic hardware, software, and network issues.",
+          "Diagnose and resolve common IT problems.",
+          "Install and upgrade computer hardware and software.",
+          "Provide phone and remote support to users.",
+          "Coordinate issue resolution via email and the ticketing system.",
+          "Perform other duties assigned by the supervisor."
+        ]
       },
       "requirements": {
-        "th": ["มีความรู้พื้นฐานด้านคอมพิวเตอร์ ระบบปฏิบัติการ และเครือข่าย", "สื่อสารกับผู้ใช้งานได้ชัดเจนและประสานงานกับทีมได้ดี"],
-        "en": ["Working knowledge of computers, operating systems, and basic networking.", "Clear communication with users and effective coordination with the team."]
+        "th": [
+          "วุฒิปริญญาตรี สาขาคอมพิวเตอร์ หรือสาขาที่เกี่ยวข้อง",
+          "มีประสบการณ์ทำงาน 1–2 ปี",
+          "มีความรู้ด้าน Hardware, Software, System และ Network เบื้องต้น",
+          "มีทักษะการแก้ไขปัญหาเฉพาะหน้า",
+          "สามารถติดต่อประสานงานกับผู้ใช้งานได้ดี",
+          "มีใจรักงานบริการ",
+          "สามารถทำงานร่วมกับทีมได้ดี",
+          "สามารถสื่อสารภาษาอังกฤษได้"
+        ],
+        "en": [
+          "Bachelor’s degree in computing or a related field.",
+          "1–2 years of work experience.",
+          "Basic knowledge of hardware, software, systems, and networking.",
+          "Ability to troubleshoot under pressure.",
+          "Able to communicate and coordinate effectively with users.",
+          "Service-oriented mindset.",
+          "Able to work effectively in a team.",
+          "Able to communicate in English."
+        ]
+      },
+      "benefits": {
+        "th": [
+          "ประกันสังคม",
+          "ประกันอุบัติเหตุ",
+          "ประกันสุขภาพ",
+          "ค่าทำงานล่วงเวลา",
+          "เงินโบนัสตามผลงาน",
+          "วันหยุดพักผ่อนประจำปี",
+          "ตรวจสุขภาพประจำปี"
+        ],
+        "en": [
+          "Social security",
+          "Accident insurance",
+          "Health insurance",
+          "Overtime pay",
+          "Performance bonus",
+          "Annual leave",
+          "Annual health checkup"
+        ]
+      },
+      "closesAt": null
+    },
+    {
+      "id": "application-support",
+      "status": "open",
+      "title": {
+        "th": "Application Support",
+        "en": "Application Support"
+      },
+      "summary": {
+        "th": "สนับสนุนการใช้งานแอปพลิเคชัน ทำงานร่วมกับทีมพัฒนาและทีมโครงสร้างพื้นฐาน และดูแลฐานความรู้",
+        "en": "Support business applications, work with development and infrastructure teams, and maintain the knowledge base."
+      },
+      "overview": {
+        "th": [
+          "จำนวน 1 อัตรา"
+        ],
+        "en": [
+          "1 opening"
+        ]
+      },
+      "duties": {
+        "th": [
+          "ให้การสนับสนุนแอปพลิเคชันระดับ Tier 1 และ Tier 2",
+          "วิเคราะห์และแก้ไขปัญหาที่เกี่ยวข้องกับแอปพลิเคชัน",
+          "ตรวจสอบประสิทธิภาพของแอปพลิเคชันและการแจ้งเตือนของระบบ",
+          "จัดทำเอกสารขั้นตอนการสนับสนุนและวิธีแก้ไขปัญหา",
+          "ทำงานร่วมกับทีมพัฒนาและทีมโครงสร้างพื้นฐาน (Infrastructure)",
+          "ช่วยทดสอบและนำแอปพลิเคชันขึ้นใช้งาน (Deployment)",
+          "ฝึกอบรมผู้ใช้งานเกี่ยวกับการใช้งานแอปพลิเคชัน",
+          "ส่งต่อปัญหาที่ไม่สามารถแก้ไขได้ให้ทีมที่เกี่ยวข้อง",
+          "ดูแลและอัปเดตฐานความรู้ (Knowledge Base) และเอกสารสนับสนุน",
+          "เข้าร่วมการให้การสนับสนุนนอกเวลาทำการ (On-call support)"
+        ],
+        "en": [
+          "Provide Tier 1 and Tier 2 application support.",
+          "Analyze and resolve application issues.",
+          "Monitor application performance and system alerts.",
+          "Document support procedures and troubleshooting steps.",
+          "Work with development and infrastructure teams.",
+          "Assist with application testing and deployment.",
+          "Train users on how to use applications.",
+          "Escalate unresolved issues to the appropriate teams.",
+          "Maintain the knowledge base and support documentation.",
+          "Participate in after-hours on-call support."
+        ]
+      },
+      "requirements": {
+        "th": [
+          "วุฒิปริญญาตรี สาขาวิทยาการคอมพิวเตอร์ เทคโนโลยีสารสนเทศ หรือสาขาที่เกี่ยวข้อง",
+          "มีประสบการณ์ด้าน Application Support 0–1 ปี (ยินดีรับนักศึกษาจบใหม่)",
+          "มีทักษะการวิเคราะห์และการแก้ปัญหาที่ดี",
+          "มีทักษะการสื่อสารและมนุษยสัมพันธ์ที่ดีเยี่ยม",
+          "มีประสบการณ์ด้าน SQL และการจัดการฐานข้อมูล",
+          "คุ้นเคยกับเครื่องมือ ITSM เช่น ServiceNow หรือ Jira",
+          "สามารถทำงานได้ทั้งแบบอิสระและเป็นทีม",
+          "มีความรู้ด้านภาษาสคริปต์",
+          "เข้าใจวงจรการพัฒนาซอฟต์แวร์ (Software Development Lifecycle)",
+          "มีทัศนคติที่มุ่งเน้นการบริการลูกค้า"
+        ],
+        "en": [
+          "Bachelor’s degree in Computer Science, Information Technology, or a related field.",
+          "0–1 years of application support experience. Recent graduates are welcome.",
+          "Strong analytical and problem-solving skills.",
+          "Excellent communication and interpersonal skills.",
+          "Experience with SQL and database management.",
+          "Familiarity with ITSM tools such as ServiceNow or Jira.",
+          "Able to work independently and as part of a team.",
+          "Knowledge of scripting languages.",
+          "Understanding of the software development lifecycle (SDLC).",
+          "Customer-service mindset."
+        ]
+      },
+      "benefits": {
+        "th": [
+          "ประกันสังคม",
+          "ประกันอุบัติเหตุ",
+          "ประกันสุขภาพ",
+          "เงินโบนัสตามผลงาน",
+          "วันหยุดพักผ่อนประจำปี",
+          "ตรวจสุขภาพประจำปี"
+        ],
+        "en": [
+          "Social security",
+          "Accident insurance",
+          "Health insurance",
+          "Performance bonus",
+          "Annual leave",
+          "Annual health checkup"
+        ]
       },
       "closesAt": null
     }

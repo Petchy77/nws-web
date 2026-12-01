@@ -458,8 +458,10 @@
         }
         details.appendChild(ul);
       }
+      appendJobList(job.overview, "รายละเอียด", "Job overview");
       appendJobList(job.duties, "หน้าที่รับผิดชอบ", "Responsibilities");
       appendJobList(job.requirements, "คุณสมบัติ", "Qualifications");
+      appendJobList(job.benefits, "สวัสดิการ", "Benefits");
       if (details.childElementCount) card.appendChild(details);
 
       var deadline = formatDeadline(job.closesAt);
