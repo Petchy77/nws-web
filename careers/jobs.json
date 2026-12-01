@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.11",
+  "version": "2026-12-01.12",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:13:47.572Z",
+  "updatedAt": "2026-12-01T15:28:48.242Z",
   "jobs": [
     {
       "id": "it-support",
@@ -21,20 +21,6 @@
       "summary": {
         "th": "แก้ไขปัญหา Hardware, Software และ Network เบื้องต้น ให้บริการ Call Support และ Remote Support แก่ผู้ใช้งาน",
         "en": "Troubleshoot basic hardware, software, and network issues and provide phone and remote support to users."
-      },
-      "overview": {
-        "th": [
-          "จำนวน 1 อัตรา",
-          "เงินเดือน 20,000 บาทต่อเดือน",
-          "วันทำงาน: จันทร์ – ศุกร์",
-          "เวลาทำงาน: 08:00 – 17:00 น."
-        ],
-        "en": [
-          "1 opening",
-          "Salary: THB 20,000 per month",
-          "Working days: Monday–Friday",
-          "Working hours: 08:00–17:00"
-        ]
       },
       "duties": {
         "th": [
@@ -96,7 +82,24 @@
           "Annual health checkup"
         ]
       },
-      "closesAt": null
+      "closesAt": null,
+      "worksite": {
+        "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
+        "en": "NWS office, Pathum Thani, Thailand"
+      },
+      "openings": 1,
+      "salary": {
+        "th": "20,000 บาทต่อเดือน",
+        "en": "THB 20,000 per month"
+      },
+      "workdays": {
+        "th": "จันทร์–ศุกร์",
+        "en": "Monday–Friday"
+      },
+      "workHours": {
+        "th": "08:00–17:00 น.",
+        "en": "08:00–17:00"
+      }
     },
     {
       "id": "application-support",
@@ -116,14 +119,6 @@
       "summary": {
         "th": "สนับสนุนการใช้งานแอปพลิเคชัน ทำงานร่วมกับทีมพัฒนาและทีมโครงสร้างพื้นฐาน และดูแลฐานความรู้",
         "en": "Support business applications, work with development and infrastructure teams, and maintain the knowledge base."
-      },
-      "overview": {
-        "th": [
-          "จำนวน 1 อัตรา"
-        ],
-        "en": [
-          "1 opening"
-        ]
       },
       "duties": {
         "th": [
@@ -195,7 +190,12 @@
           "Annual health checkup"
         ]
       },
-      "closesAt": null
+      "closesAt": null,
+      "worksite": {
+        "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
+        "en": "NWS office, Pathum Thani, Thailand"
+      },
+      "openings": 1
     },
     {
       "id": "project-manager",
@@ -320,7 +320,11 @@
             ]
           }
         }
-      ]
+      ],
+      "worksite": {
+        "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
+        "en": "NWS office, Pathum Thani, Thailand"
+      }
     },
     {
       "id": "software-tester",
@@ -387,6 +391,10 @@
       "location": {
         "th": "ปทุมธานี, ประเทศไทย",
         "en": "Pathum Thani, Thailand"
+      },
+      "worksite": {
+        "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
+        "en": "NWS office, Pathum Thani, Thailand"
       }
     },
     {
@@ -500,7 +508,11 @@
           }
         }
       ],
-      "closesAt": null
+      "closesAt": null,
+      "worksite": {
+        "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
+        "en": "NWS office, Pathum Thani, Thailand"
+      }
     },
     {
       "id": "field-service-engineer",
@@ -619,7 +631,24 @@
           }
         }
       ],
-      "closesAt": null
+      "closesAt": null,
+      "worksite": {
+        "th": "สำนักงาน NWS, ปทุมธานี, ประเทศไทย",
+        "en": "NWS office, Pathum Thani, Thailand"
+      }
     }
-  ]
+  ],
+  "company": {
+    "name": {
+      "th": "บริษัท นิว เวิลด์ โซลูชั่นส์ จำกัด (NWS)",
+      "en": "New World Solutions Co., Ltd. (NWS)"
+    },
+    "address": {
+      "th": "29/55 ธาราวิลล์ คลอง 5 อำเภอคลองหลวง จังหวัดปทุมธานี ประเทศไทย",
+      "en": "29/55 Tara Ville, Khlong 5, Khlong Luang, Pathum Thani, Thailand"
+    },
+    "email": "candidate@nwsthai.com",
+    "phone": "098 317 9733",
+    "telephone": "+66983179733"
+  }
 }

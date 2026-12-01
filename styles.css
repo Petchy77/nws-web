@@ -567,6 +567,18 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 .jobs-grid.is-job-detail { grid-template-columns: minmax(0, 1fr); }
+.job-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 165px) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+.job-facts dt { font-weight: 700; }
+.job-facts dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .job-facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .job-facts dd { margin-bottom: 8px; }
+}
 .job-back { justify-self: start; color: var(--blue-deep); }
 .jobs-grid:not(.is-job-detail) .job-card {
   border: 1px solid var(--border);

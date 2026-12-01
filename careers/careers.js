@@ -367,7 +367,7 @@
     }
   }
 
-  function renderJobs(jobs) {
+  function renderJobs(jobs, company) {
     jobsGridEl.textContent = "";
     jobSelectEl.textContent = "";
     var requestedJobId = new URLSearchParams(location.search).get("job");
@@ -423,6 +423,38 @@
       h3.appendChild(bilingualSpan(job.title.th, job.title.en));
       card.appendChild(h3);
 
+      var unspecified = { th: "ยังไม่ระบุ", en: "To be confirmed" };
+      function addFacts(container, rows) {
+        var list = document.createElement("dl");
+        list.className = "job-facts";
+        rows.forEach(function (row) {
+          var label = document.createElement("dt");
+          label.appendChild(bilingualSpan(row[0], row[1]));
+          var value = document.createElement("dd");
+          if (row[3]) {
+            var anchor = document.createElement("a");
+            anchor.href = row[3];
+            anchor.textContent = row[2];
+            value.appendChild(anchor);
+          } else {
+            var localized = row[2] || unspecified;
+            value.appendChild(bilingualSpan(localized.th, localized.en));
+          }
+          list.appendChild(label);
+          list.appendChild(value);
+        });
+        container.appendChild(list);
+      }
+      if (selectedJob && company) {
+        addFacts(card, [
+          ["บริษัท", "Company", company.name],
+          ["ที่อยู่บริษัท", "Company address", company.address],
+          ["เงินเดือน", "Salary", job.salary],
+          ["ระยะเวลาสัญญา", "Contract duration", job.contractDuration],
+          ["อีเมลฝ่ายสรรหา", "Recruitment email", company.email, "mailto:" + company.email],
+          ["เบอร์โทรบริษัท", "Company phone", company.phone, "tel:" + company.telephone]
+        ]);
+      }
       var summary = document.createElement("p");
       summary.className = "job-summary";
       summary.appendChild(bilingualSpan(job.summary.th, job.summary.en));
@@ -441,6 +473,15 @@
       }
 
       var details = document.createElement("div");
+      var detailHeading = document.createElement("h4");
+      detailHeading.appendChild(bilingualSpan("รายละเอียดตำแหน่ง", "Job details"));
+      details.appendChild(detailHeading);
+      addFacts(details, [
+        ["จำนวนอัตรา", "Openings", job.openings ? { th: job.openings + " อัตรา", en: String(job.openings) } : null],
+        ["สถานที่ทำงานจริง", "Worksite", job.worksite],
+        ["วันทำงาน", "Working days", job.workdays],
+        ["เวลาทำงาน", "Working hours", job.workHours]
+      ]);
       function appendJobList(items, titleTh, titleEn) {
         var th = items && Array.isArray(items.th) ? items.th : [];
         var en = items && Array.isArray(items.en) ? items.en : [];
@@ -458,13 +499,20 @@
         }
         details.appendChild(ul);
       }
-      appendJobList(job.overview, "รายละเอียด", "Job overview");
-      appendJobList(job.duties, "หน้าที่รับผิดชอบ", "Responsibilities");
+      appendJobList(job.duties || job.overview, "หน้าที่รับผิดชอบ", "Job Description");
+      if (!job.duties && !job.overview) {
+        appendJobList({ th: [job.summary.th], en: [job.summary.en] }, "หน้าที่รับผิดชอบ", "Job Description");
+      }
       appendJobList(job.requirements, "คุณสมบัติ", "Qualifications");
+      if (job.sections && job.sections.length) {
+        var qualificationsHeading = document.createElement("h4");
+        qualificationsHeading.appendChild(bilingualSpan("คุณสมบัติและทักษะเฉพาะทาง", "Qualifications & specialist skills"));
+        details.appendChild(qualificationsHeading);
+      }
       (job.sections || []).forEach(function (section) {
         appendJobList(section.items, section.heading.th, section.heading.en);
       });
-      appendJobList(job.benefits, "สวัสดิการ", "Benefits");
+      appendJobList(job.benefits || { th: [unspecified.th], en: [unspecified.en] }, "สวัสดิการ", "Benefits");
       if (details.childElementCount) card.appendChild(details);
 
       var deadline = formatDeadline(job.closesAt);
@@ -590,7 +638,7 @@
 
         sampleNoticeEl.hidden = !data.isSampleData;
         openJobs = rules.getOpenJobs(data, Date.now(), { allowSampleData: allowSample });
-        renderJobs(openJobs);
+        renderJobs(openJobs, data.company);
         if (!jobsGridEl.classList.contains("is-job-detail")) loadTurnstile(siteKey);
         setSectionState(openJobs.length === 0 ? "empty" : "ready");
         if (location.hash === "#jobs-grid" && openJobs.length) jobsGridEl.scrollIntoView();
