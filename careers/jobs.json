@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.9",
+  "version": "2026-12-01.10",
   "isSampleData": false,
   "updatedAt": "2026-12-01T15:13:47.572Z",
   "jobs": [
@@ -388,6 +388,119 @@
         "th": "ปทุมธานี, ประเทศไทย",
         "en": "Pathum Thani, Thailand"
       }
+    },
+    {
+      "id": "mes-specialist",
+      "status": "open",
+      "title": {
+        "th": "MES Specialist",
+        "en": "MES Specialist"
+      },
+      "summary": {
+        "th": "ดูแลและพัฒนาระบบ Manufacturing Execution System (MES) สำหรับการผลิตเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ขั้นสูง เชื่อมเครื่องจักรกับระบบโรงงานและดูแลการตรวจสอบย้อนกลับ",
+        "en": "Implement, develop, and support Manufacturing Execution Systems (MES) for semiconductor and advanced electronics manufacturing, with a focus on equipment integration and production traceability."
+      },
+      "employmentType": {
+        "th": "Full-time",
+        "en": "Full-time"
+      },
+      "location": {
+        "th": "ปทุมธานี, ประเทศไทย",
+        "en": "Pathum Thani, Thailand"
+      },
+      "sections": [
+        {
+          "heading": {
+            "th": "การศึกษาและประสบการณ์",
+            "en": "Education & Experience"
+          },
+          "items": {
+            "th": [
+              "ปริญญาตรีด้านวิทยาการคอมพิวเตอร์ เทคโนโลยีสารสนเทศ วิศวกรรมคอมพิวเตอร์ วิศวกรรมอุตสาหการ วิศวกรรมอิเล็กทรอนิกส์ หรือสาขาที่เกี่ยวข้อง",
+              "มีประสบการณ์ 3–5 ปีขึ้นไปในการติดตั้ง สนับสนุน หรือพัฒนา MES ในโรงงานที่ผลิตปริมาณสูง เช่น เซมิคอนดักเตอร์ OSAT, PCB หรืออิเล็กทรอนิกส์ยานยนต์",
+              "เข้าใจกระบวนการผลิตเซมิคอนดักเตอร์เชิงลึก เช่น Wafer Fabrication, Wafer Sort, Die Attach, Wire Bonding, Encapsulation และ Final Testing"
+            ],
+            "en": [
+              "Bachelor’s degree in Computer Science, Information Technology, Computer Engineering, Industrial Engineering, Electronics Engineering, or a related field.",
+              "3–5+ years implementing, supporting, or developing MES applications in high-volume manufacturing, such as semiconductor, OSAT, PCB, or automotive electronics.",
+              "Deep understanding of semiconductor workflows, including wafer fabrication, wafer sort, die attach, wire bonding, encapsulation, and final testing."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ความรู้ด้าน MES และเซมิคอนดักเตอร์",
+            "en": "Core MES & Semiconductor Technical Knowledge"
+          },
+          "items": {
+            "th": [
+              "มีประสบการณ์ใช้งาน Camstar (Siemens Opcenter), Applied Materials (Promis / WorkStream), Critical Manufacturing, iBASEt หรือ MES ที่พัฒนาภายใน",
+              "เข้าใจ SECS/GEM (SEMI Equipment Communications Standard / Generic Equipment Model) และ EAP (Equipment Automation Program) สำหรับเชื่อมต่อเครื่องจักรหน้างานกับ MES",
+              "เชี่ยวชาญการติดตามงานระหว่างผลิต (WIP) การตรวจสอบย้อนกลับของล็อต การทำ wafer mapping การจัดการ recipe และการเชื่อมต่อระบบ SPC"
+            ],
+            "en": [
+              "Hands-on experience with Camstar (Siemens Opcenter), Applied Materials (Promis / WorkStream), Critical Manufacturing, iBASEt, or an in-house MES.",
+              "Strong understanding of SECS/GEM (SEMI Equipment Communications Standard / Generic Equipment Model) and EAP (Equipment Automation Program) for integrating shop-floor equipment with MES.",
+              "Expertise in work-in-progress (WIP) tracking, lot genealogy, wafer mapping, recipe management, and Statistical Process Control (SPC) integration."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "การเขียนโปรแกรมและฐานข้อมูล",
+            "en": "Programming & Database Skills"
+          },
+          "items": {
+            "th": [
+              "ใช้ SQL ขั้นสูงบน Oracle, MS SQL Server หรือ PostgreSQL เพื่อเขียนคำสั่งซับซ้อน จัดทำ stored procedure และปรับประสิทธิภาพฐานข้อมูลที่รองรับธุรกรรมแบบเรียลไทม์ปริมาณสูง",
+              "ใช้ C# (.NET), Java, Python, C++ หรือ JavaScript เพื่อปรับแต่งและเชื่อมต่อระบบ MES ได้",
+              "มีประสบการณ์เชื่อม MES กับ ERP (SAP/Oracle), WMS, PLM และเครื่องมือมิดเดิลแวร์หรือระบบรับส่งข้อความ เช่น TIBCO, Kafka และ REST APIs"
+            ],
+            "en": [
+              "Advanced SQL skills with Oracle, MS SQL Server, or PostgreSQL for complex queries, stored procedures, and performance tuning of high-volume, real-time MES databases.",
+              "Proficiency in C# (.NET), Java, Python, C++, or JavaScript for MES customization and integration.",
+              "Experience integrating MES with ERP (SAP/Oracle), WMS, PLM, and middleware or messaging tools such as TIBCO, Kafka, and REST APIs."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "การสนับสนุนการผลิตและการวิเคราะห์",
+            "en": "Operational & Analytical Skills"
+          },
+          "items": {
+            "th": [
+              "รองรับการผลิตตลอด 24 ชั่วโมง แก้ไขคอขวดและเหตุระบบขัดข้องได้รวดเร็วเพื่อลดผลกระทบต่อสายการผลิต",
+              "รวบรวมความต้องการจากวิศวกรกระบวนการ คุณภาพ และการผลิต แปลงเป็นข้อกำหนดทางเทคนิค และนำการทดสอบการยอมรับของผู้ใช้ (UAT)",
+              "คุ้นเคยกับ Power BI หรือ Tableau เพื่อช่วยวิศวกรแสดงผลอัตราผลผลิตดี (yield) รอบเวลาการผลิต และประสิทธิผลโดยรวมของเครื่องจักร (OEE)"
+            ],
+            "en": [
+              "Support 24/7 production and rapidly troubleshoot critical bottlenecks or outages that can halt production lines.",
+              "Translate shop-floor requirements from process, quality, and production engineers into technical specifications and lead User Acceptance Testing (UAT).",
+              "Familiarity with Power BI or Tableau to help engineers visualize yield, cycle time, and Overall Equipment Effectiveness (OEE)."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ภาษาและทักษะการทำงาน",
+            "en": "Language & Soft Skills"
+          },
+          "items": {
+            "th": [
+              "ใช้ภาษาอังกฤษได้ดีในการอ่านคู่มือทางเทคนิค ประสานงานกับผู้ขาย MES ต่างประเทศ และทำงานกับทีม IT หรือวิศวกรรมระดับภูมิภาค",
+              "สื่อสารความต้องการของผู้ปฏิบัติงานและวิศวกรโรงงานให้ทีมพัฒนาซอฟต์แวร์เข้าใจตรงกัน",
+              "ละเอียดรอบคอบและวิเคราะห์ได้ดี ตั้งค่าระบบได้แม่นยำเพื่อป้องกันการผลิตผิดขั้นตอนหรือการสูญเสียล็อตเซมิคอนดักเตอร์มูลค่าสูง"
+            ],
+            "en": [
+              "Strong English skills for reading technical manuals, working with global MES vendors, and collaborating with regional IT and engineering teams.",
+              "Bridge communication between factory operators and engineers without an IT background and software developers.",
+              "Detail-oriented and analytical, with the configuration accuracy needed to prevent misprocessing or scrapping high-value semiconductor lots."
+            ]
+          }
+        }
+      ],
+      "closesAt": null
     }
   ]
 }
