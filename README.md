@@ -42,6 +42,7 @@ curl https://nws-emmy.<subdomain>.workers.dev/health
 ```
 
 Then set `EMMY_ENDPOINT = "https://nws-emmy.<subdomain>.workers.dev/api/chat"` in `emmy.js` and push.
+Also add that Worker's origin to `connect-src` in the `Content-Security-Policy` meta tag of every page, or the browser will block the request.
 
 - Model: `EMMY_MODEL` in `worker-emmy/wrangler.toml`. Defaults to a free (`:free`) OpenRouter model; free models have daily request limits, so check current free models at openrouter.ai/models.
 - Allowed origins, message limits, and the company knowledge live at the top of `worker-emmy/index.js`.
@@ -89,6 +90,10 @@ Local test: `http://localhost:4173/careers/?careersApi=<worker-url>/api/apply&si
 The Worker build uses the wrangler version pinned in `worker-careers/package-lock.json` (Cloudflare Builds installs it before `npx wrangler deploy`). Update it with `npm install --save-exact wrangler@<version>` in `worker-careers/`.
 
 Security events (rejections by Turnstile, origin, size, rate limit or file checks, and each sent application) are logged as JSON in Workers Logs with the reference ID and a hashed IP only. The client secret expires (default 6 months in Entra), so renew it and run `wrangler secret put GRAPH_CLIENT_SECRET` again before then.
+
+## Security headers
+
+GitHub Pages can't send custom HTTP headers, so every page carries a `Content-Security-Policy` meta tag (scripts only from this site and Turnstile, styles and fonts from this site and Google Fonts, network calls only to this site and the `nws-careers` Worker) and a referrer policy. Inline `style=""` attributes and inline scripts are not allowed: put styles in `styles.css`. `frame-ancestors` doesn't work in a meta tag, so `script.js` hides the page and breaks out when it is loaded inside another site's frame. When adding a new external script, font, image host or API, update the CSP on every page.
 
 ## SEO and discovery
 

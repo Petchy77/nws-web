@@ -4,6 +4,16 @@
 
   var root = document.documentElement;
 
+  /* ---- Clickjacking guard: GitHub Pages cannot send frame-ancestors, so refuse to
+     render inside another site's frame and try to break out to the top window. ---- */
+  if (window.top !== window.self) {
+    root.classList.add("nws-framed");
+    try {
+      window.top.location.replace(window.location.href);
+    } catch (e) { /* cross-origin top navigation blocked: page stays hidden */ }
+    return;
+  }
+
   /* ---- Language toggle (TH / EN) ---- */
   function setLang(lang) {
     root.classList.remove("lang-th", "lang-en");

@@ -810,3 +810,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .captcha-label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
 .captcha-label .req { color: var(--blue); }
 .captcha-box { min-height: 65px; }
+
+/* --- Form helpers (replace inline styles so CSP needs no 'unsafe-inline') --- */
+.section-title.form-title { font-size: 24px; }
+.form-note.form-intro { margin-top: 6px; margin-bottom: 20px; }
+.form-submit-row { margin-top: 20px; }
+
+/* Hidden when the page is loaded inside another site's frame (see script.js) */
+html.nws-framed { display: none !important; }

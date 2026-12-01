@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nws-careers.petch-natawat.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Careers — NWS</title>
   <meta name="description" content="Careers at New World Solutions Co., Ltd. (NWS) — explore open positions and submit your application and resume.">
   <link rel="canonical" href="https://nwsthai.com/careers/">
@@ -138,8 +140,8 @@
       <div class="container">
         <div class="split">
           <div class="contact-card">
-            <h2 class="section-title" style="font-size:24px;"><span class="th">แบบฟอร์มสมัครงาน</span><span class="en">Job Application Form</span></h2>
-            <p class="form-note" style="margin-top:6px;margin-bottom:20px;">
+            <h2 class="section-title form-title"><span class="th">แบบฟอร์มสมัครงาน</span><span class="en">Job Application Form</span></h2>
+            <p class="form-note form-intro">
               <span class="th">กรอกข้อมูลและแนบเรซูเม่ 1 ไฟล์ (PDF, DOCX หรือ DOC) ระบบจะส่งใบสมัครของคุณไปยังฝ่ายสรรหา (candidate@nwsthai.com)</span>
               <span class="en">Complete the form and attach 1 resume (PDF, DOCX or DOC). Your application will be forwarded to our recruitment inbox (candidate@nwsthai.com).</span>
             </p>
@@ -213,7 +215,7 @@
                 <span class="en"><strong>Applicant Data Usage:</strong> Your personal, education, and contact details and attached resume are used strictly to evaluate and respond to your job application at New World Solutions Co., Ltd., and are forwarded directly to candidate@nwsthai.com without storing files in a website database (draft notice awaiting official NWS confirmation).</span>
               </div>
 
-              <div style="margin-top:20px;">
+              <div class="form-submit-row">
                 <button type="submit" class="btn btn-primary" id="career-submit">
                   <span class="th">ส่งใบสมัคร</span><span class="en">Submit Application</span>
                 </button>

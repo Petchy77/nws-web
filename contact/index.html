@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nws-careers.petch-natawat.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Contact — NWS</title>
   <meta name="description" content="Contact NWS — 29/55 Tara Ville, Khlong 5, Khlong Luang District, Pathum Thani Province. Email support@nwsthai.com.">
   <link rel="canonical" href="https://nwsthai.com/contact/">
@@ -80,8 +82,8 @@
         <div class="split">
           <!-- Form -->
           <div class="contact-card">
-            <h2 class="section-title" style="font-size:24px;"><span class="th">ส่งข้อความถึงเรา</span><span class="en">Send us a message</span></h2>
-            <p class="form-note" style="margin-top:6px;margin-bottom:20px;">
+            <h2 class="section-title form-title"><span class="th">ส่งข้อความถึงเรา</span><span class="en">Send us a message</span></h2>
+            <p class="form-note form-intro">
               <span class="th">กรอกข้อมูลด้านล่าง แล้วระบบจะเปิดโปรแกรมอีเมลของคุณเพื่อส่งถึง support@nwsthai.com</span>
               <span class="en">Fill in the form below — your email client will open to send to support@nwsthai.com.</span>
             </p>
@@ -117,7 +119,7 @@
                   <textarea id="contact-message" placeholder="Tell us about your needs..."></textarea>
                 </div>
               </div>
-              <div style="margin-top:20px;">
+              <div class="form-submit-row">
                 <button type="submit" class="btn btn-primary">
                   <span class="th">ส่งข้อความ</span><span class="en">Send Message</span>
                 </button>
