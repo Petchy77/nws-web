@@ -1,0 +1,11 @@
+{
+  "name": "nws-careers",
+  "private": true,
+  "description": "NWS careers application API (Cloudflare Worker)",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

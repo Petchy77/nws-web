@@ -2,11 +2,8 @@
 // Cloudflare Worker that proxies chat requests to OpenRouter (OpenAI-compatible API).
 // The API key lives only here (secret OPENROUTER_API_KEY), never in the browser.
 
-const ALLOWED_ORIGINS = [
-  "https://nwsthai.com",
-  "https://www.nwsthai.com",
-  "http://localhost:4173",
-];
+const PRODUCTION_ORIGINS = ["https://nwsthai.com", "https://www.nwsthai.com"];
+const LOCAL_ORIGIN = "http://localhost:4173"; // allowed only when env.ALLOW_LOCALHOST === "true"
 const MAX_MESSAGES = 12; // conversation turns kept per request
 const MAX_CHARS = 1000; // per user message
 const DEFAULT_MODEL = "meta-llama/llama-3.3-70b-instruct:free"; // free tier; override with EMMY_MODEL var
@@ -64,7 +61,8 @@ ${KNOWLEDGE}`;
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const cors = corsHeaders(origin);
+    const allowed = env.ALLOW_LOCALHOST === "true" ? PRODUCTION_ORIGINS.concat(LOCAL_ORIGIN) : PRODUCTION_ORIGINS;
+    const cors = corsHeaders(origin, allowed);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
 
@@ -73,7 +71,7 @@ export default {
     if (url.pathname !== "/api/chat" || request.method !== "POST") {
       return json({ error: "not_found" }, 404, cors);
     }
-    if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: "forbidden_origin" }, 403, cors);
+    if (!allowed.includes(origin)) return json({ error: "forbidden_origin" }, 403, cors);
     if (!env.OPENROUTER_API_KEY) return json({ error: "not_configured" }, 503, cors);
 
     // Optional per-IP rate limit (Cloudflare Rate Limiting binding, see wrangler.toml).
@@ -132,14 +130,14 @@ function sanitize(input) {
   return out;
 }
 
-function corsHeaders(origin) {
+function corsHeaders(origin, allowed) {
   const h = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "content-type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
-  if (ALLOWED_ORIGINS.includes(origin)) h["Access-Control-Allow-Origin"] = origin;
+  if (allowed.includes(origin)) h["Access-Control-Allow-Origin"] = origin;
   return h;
 }
 

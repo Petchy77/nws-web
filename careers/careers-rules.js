@@ -1450,6 +1450,141 @@
     return false;
   }
 
+  var MAX_ZIP_ENTRIES = 2000;
+  var MAX_ZIP_PART_BYTES = 8 * 1024 * 1024; // per inflated XML part we inspect
+  var MAX_ZIP_TOTAL_INFLATED = 40 * 1024 * 1024;
+
+  function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+  function u32(b, o) { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
+
+  // Reads the ZIP central directory. Returns null for anything malformed or ZIP64.
+  function readZipEntries(bytes) {
+    var len = bytes.length;
+    var eocd = -1;
+    for (var i = len - 22; i >= 0 && i >= len - 22 - 65535; i -= 1) {
+      if (u32(bytes, i) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return null;
+    var count = u16(bytes, eocd + 10);
+    var cdSize = u32(bytes, eocd + 12);
+    var cdOffset = u32(bytes, eocd + 16);
+    if (count === 0xffff || cdOffset === 0xffffffff || count > MAX_ZIP_ENTRIES) return null;
+    if (cdOffset + cdSize > len) return null;
+    var entries = [];
+    var p = cdOffset;
+    for (var n = 0; n < count; n += 1) {
+      if (p + 46 > len || u32(bytes, p) !== 0x02014b50) return null;
+      var method = u16(bytes, p + 10);
+      var compSize = u32(bytes, p + 20);
+      var nameLen = u16(bytes, p + 28);
+      var extraLen = u16(bytes, p + 30);
+      var commentLen = u16(bytes, p + 32);
+      var localOffset = u32(bytes, p + 42);
+      if (p + 46 + nameLen > len) return null;
+      var name = "";
+      for (var k = 0; k < nameLen; k += 1) name += String.fromCharCode(bytes[p + 46 + k]);
+      entries.push({ name: name, method: method, compSize: compSize, localOffset: localOffset });
+      p += 46 + nameLen + extraLen + commentLen;
+    }
+    return entries;
+  }
+
+  async function readZipEntryText(bytes, entry, budget) {
+    var lo = entry.localOffset;
+    if (lo + 30 > bytes.length || u32(bytes, lo) !== 0x04034b50) throw new Error("ZIP_LOCAL_HEADER");
+    var start = lo + 30 + u16(bytes, lo + 26) + u16(bytes, lo + 28);
+    var end = start + entry.compSize;
+    if (end > bytes.length) throw new Error("ZIP_TRUNCATED");
+    var data = bytes.subarray(start, end);
+    var out;
+    if (entry.method === 0) {
+      out = data;
+    } else if (entry.method === 8) {
+      out = await decompressBounded("deflate-raw", data, MAX_ZIP_PART_BYTES, budget);
+    } else {
+      throw new Error("ZIP_METHOD");
+    }
+    var text = "";
+    for (var i = 0; i < out.length; i += 0x8000) {
+      text += String.fromCharCode.apply(null, out.subarray(i, Math.min(i + 0x8000, out.length)));
+    }
+    return text;
+  }
+
+  async function decompressBounded(format, data, maxBytes, budget) {
+    if (typeof DecompressionStream !== "function") throw new Error("DECOMPRESSION_UNAVAILABLE");
+    var ds = new DecompressionStream(format);
+    var writer = ds.writable.getWriter();
+    var writePromise = writer.write(data).then(function () { return writer.close(); });
+    writePromise.catch(function () {});
+    var reader = ds.readable.getReader();
+    var chunks = [];
+    var total = 0;
+    while (true) {
+      var step = await reader.read();
+      if (step.done) break;
+      if (!step.value || step.value.byteLength === 0) continue;
+      total += step.value.byteLength;
+      budget.total += step.value.byteLength;
+      if (total > maxBytes || budget.total > MAX_ZIP_TOTAL_INFLATED) {
+        try { await reader.cancel("limit"); } catch (e) { /* ignore */ }
+        throw new Error("DECOMPRESSED_LIMIT_EXCEEDED");
+      }
+      chunks.push(step.value);
+    }
+    await writePromise;
+    var out = new Uint8Array(total);
+    var offset = 0;
+    for (var c = 0; c < chunks.length; c += 1) {
+      out.set(chunks[c], offset);
+      offset += chunks[c].byteLength;
+    }
+    return out;
+  }
+
+  // DOCX: refuse macros, embedded/ActiveX objects, external (non-hyperlink) relationships
+  // such as remote templates, and DDE / INCLUDETEXT field codes.
+  async function inspectDocx(bytes) {
+    if (!startsWithBytes(bytes, [0x50, 0x4b, 0x03, 0x04])) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+    var entries = readZipEntries(bytes);
+    if (!entries) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+    var hasDocument = false;
+    for (var i = 0; i < entries.length; i += 1) {
+      var lower = entries[i].name.toLowerCase();
+      if (lower === "word/document.xml") hasDocument = true;
+      if (lower.indexOf("vbaproject") !== -1 || lower.indexOf("vbadata") !== -1) return { ok: false, messageCode: "RESUME_HAS_MACROS" };
+      if (lower.indexOf("word/embeddings/") === 0 || lower.indexOf("activex") !== -1) {
+        return { ok: false, messageCode: "RESUME_ACTIVE_CONTENT" };
+      }
+    }
+    if (!hasDocument) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+
+    var budget = { total: 0 };
+    try {
+      for (var j = 0; j < entries.length; j += 1) {
+        var name = entries[j].name.toLowerCase();
+        if (/\.rels$/.test(name)) {
+          var rels = await readZipEntryText(bytes, entries[j], budget);
+          var relTags = rels.match(/<Relationship\b[^>]*>/gi) || [];
+          for (var r = 0; r < relTags.length; r += 1) {
+            var tag = relTags[r];
+            if (/TargetMode\s*=\s*["']External["']/i.test(tag) && !/Type\s*=\s*["'][^"']*\/hyperlink["']/i.test(tag)) {
+              return { ok: false, messageCode: "RESUME_ACTIVE_CONTENT" };
+            }
+          }
+        } else if (/^word\/[^/]+\.xml$/.test(name)) {
+          var xml = await readZipEntryText(bytes, entries[j], budget);
+          if (/<w:instrText\b[^>]*>\s*(DDE|DDEAUTO|INCLUDETEXT)\b/i.test(xml) || /\bw:instr\s*=\s*["']\s*(DDE|DDEAUTO|INCLUDETEXT)\b/i.test(xml)) {
+            return { ok: false, messageCode: "RESUME_ACTIVE_CONTENT" };
+          }
+        }
+      }
+    } catch (e) {
+      return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
+    }
+    return { ok: true };
+  }
+
   // Content check that the bytes really are the claimed format. Word files with macros are refused.
   // Returns { ok: true } or { ok: false, messageCode }.
   async function validateResumeDocument(bytes, kind) {
@@ -1463,11 +1598,7 @@
     }
 
     if (kind === "docx") {
-      // ZIP container whose file list (stored uncompressed) includes the Word main part.
-      if (!startsWithBytes(bytes, [0x50, 0x4b, 0x03, 0x04])) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
-      if (!containsText(bytes, "word/document.xml", false)) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
-      if (containsText(bytes, "vbaProject.bin", false)) return { ok: false, messageCode: "RESUME_HAS_MACROS" };
-      return { ok: true };
+      return inspectDocx(bytes);
     }
 
     if (kind === "doc") {
@@ -1478,6 +1609,14 @@
       if (!containsText(bytes, "WordDocument", true)) return { ok: false, messageCode: "RESUME_INVALID_TYPE" };
       if (containsText(bytes, "Macros", true) || containsText(bytes, "_VBA_PROJECT", true)) {
         return { ok: false, messageCode: "RESUME_HAS_MACROS" };
+      }
+      // Embedded OLE objects live in the "ObjectPool" storage; DDE fields auto-run external programs.
+      if (
+        containsText(bytes, "ObjectPool", true) ||
+        containsText(bytes, "DDEAUTO", false) || containsText(bytes, "DDEAUTO", true) ||
+        containsText(bytes, " DDE ", false) || containsText(bytes, " DDE ", true)
+      ) {
+        return { ok: false, messageCode: "RESUME_ACTIVE_CONTENT" };
       }
       return { ok: true };
     }

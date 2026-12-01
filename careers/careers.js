@@ -95,6 +95,10 @@
       th: "ไฟล์ Word นี้มีมาโคร (macro) ระบบไม่รับเพื่อความปลอดภัย กรุณาบันทึกเป็น PDF หรือ DOCX แบบไม่มีมาโครแล้วแนบใหม่",
       en: "This Word file contains macros and can't be accepted for security reasons. Please save it as PDF or a macro-free DOCX and attach it again."
     },
+    RESUME_ACTIVE_CONTENT: {
+      th: "ไฟล์นี้มีส่วนที่ทำงานอัตโนมัติหรือดึงข้อมูลจากภายนอก (เช่น object ฝัง, template ภายนอก หรือ field DDE) ระบบไม่รับเพื่อความปลอดภัย กรุณาบันทึกเป็น PDF แล้วแนบใหม่",
+      en: "This file contains active or external content (such as embedded objects, a remote template or DDE fields) and can't be accepted for security reasons. Please save it as PDF and attach it again."
+    },
     BIRTH_DATE_TOO_YOUNG: {
       th: "ผู้สมัครต้องมีอายุอย่างน้อย 18 ปีบริบูรณ์ กรุณาตรวจสอบวันเกิด (ปี ค.ศ.)",
       en: "Applicants must be at least 18 years old. Please check your date of birth."
@@ -126,6 +130,10 @@
     EMAIL_DELIVERY_UNCERTAIN: {
       th: "ไม่สามารถยืนยันผลการส่งอีเมลไปยังฝ่ายสรรหาได้ (การเชื่อมต่อหมดเวลาหรือขาดหายระหว่างส่ง) ระบบไม่ได้ส่งซ้ำอัตโนมัติและคงข้อมูลของคุณไว้ กรุณาติดต่อ candidate@nwsthai.com เพื่อตรวจสอบก่อนส่งซ้ำ",
       en: "Unable to confirm whether the email reached our recruitment team due to a timeout or network interruption during delivery. No automatic retry was made and your entries are preserved; please check with candidate@nwsthai.com before resubmitting."
+    },
+    INVALID_PAYLOAD: {
+      th: "ข้อมูลที่ส่งไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง",
+      en: "The submitted data was invalid. Please try again."
     },
     PAYLOAD_TOO_LARGE: {
       th: "ขนาดคำขอเกินขีดจำกัดที่กำหนด กรุณาตรวจสอบไฟล์เรซูเม่ไม่ให้เกิน 2 MiB",
@@ -666,10 +674,12 @@
       return;
     }
 
-    // Check the file content before uploading (the server checks again).
+    // Check the file content before uploading (the server always checks again).
+    // Older browsers without DecompressionStream skip the deep check and rely on the server.
     setSubmittingState(true);
     readFileBytes(selectedFile)
       .then(function (bytes) {
+        if (typeof DecompressionStream !== "function") return { ok: true };
         return rules.validateResumeDocument(bytes, fileCheck.kind);
       })
       .then(function (contentCheck) {
@@ -704,7 +714,6 @@
     Object.keys(fieldCheck.data).forEach(function (key) {
       formData.append(key, fieldCheck.data[key]);
     });
-    formData.append("turnstileToken", turnstileToken);
     formData.append("resume", selectedFile, selectedFile.name);
 
     var controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -718,6 +727,7 @@
 
     fetch(apiUrl, {
       method: "POST",
+      headers: { "X-Turnstile-Token": turnstileToken },
       body: formData,
       signal: controller ? controller.signal : undefined
     })

@@ -50,9 +50,9 @@ Then set `EMMY_ENDPOINT = "https://nws-emmy.<subdomain>.workers.dev/api/chat"` i
 
 ## Careers applications
 
-`/careers/` shows open jobs from `careers/jobs.json` and an application form: position (or "general application" when nothing is open), first name, last name, date of birth (age 18–80), highest education, field of study, email, mobile, resume (PDF, DOCX or DOC, max 10 MB; Word files with macros are refused) and a Cloudflare Turnstile check. Validation rules are shared by the page and the API in `careers/careers-rules.js`.
+`/careers/` shows open jobs from `careers/jobs.json` and an application form: position (or "general application" when nothing is open), first name, last name, date of birth (age 18–80), highest education, field of study, email, mobile, resume (PDF, DOCX or DOC, max 10 MB; Word files with macros, embedded objects, remote templates or DDE fields are refused) and a Cloudflare Turnstile check. Validation rules are shared by the page and the API in `careers/careers-rules.js`.
 
-The form posts to the `nws-careers` Cloudflare Worker (`worker-careers/`), which checks Turnstile, rate-limits (5 per minute per IP), validates the fields and the PDF, and emails the application with the resume attached to **candidate@nwsthai.com** through Microsoft Graph. Reply in Outlook goes straight to the applicant. Nothing is stored.
+The form posts to the `nws-careers` Cloudflare Worker (`worker-careers/`). The Turnstile token travels in the `X-Turnstile-Token` header so the Worker verifies it (and rate-limits, 5 per minute per IP) before reading the upload. It then validates the fields and the resume content, and emails the application with the resume attached to **candidate@nwsthai.com** through Microsoft Graph. Reply in Outlook goes straight to the applicant. Nothing is stored.
 
 The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` metas in `careers/index.html` are filled in.
 
@@ -84,7 +84,11 @@ The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` m
 
 5. **Open the form**: in `careers/index.html` set `nws-careers-api` to `https://nws-careers.<subdomain>.workers.dev/api/apply` and `nws-turnstile-sitekey` to the Turnstile site key, then push.
 
-Local test: `http://localhost:4173/careers/?careersApi=<worker-url>/api/apply&sitekey=1x00000000000000000000AA` (Turnstile's always-pass test key; overrides work on localhost only). The client secret expires (default 6 months in Entra), so renew it and run `wrangler secret put GRAPH_CLIENT_SECRET` again before then.
+Local test: `http://localhost:4173/careers/?careersApi=<worker-url>/api/apply&sitekey=1x00000000000000000000AA` (Turnstile's always-pass test key; overrides work on localhost only). The Worker accepts the `http://localhost:4173` origin only when run with `ALLOW_LOCALHOST=true` (e.g. `npx wrangler dev --var ALLOW_LOCALHOST:true`); never set it in production.
+
+The Worker build uses the wrangler version pinned in `worker-careers/package-lock.json` (Cloudflare Builds installs it before `npx wrangler deploy`). Update it with `npm install --save-exact wrangler@<version>` in `worker-careers/`.
+
+Security events (rejections by Turnstile, origin, size, rate limit or file checks, and each sent application) are logged as JSON in Workers Logs with the reference ID and a hashed IP only. The client secret expires (default 6 months in Entra), so renew it and run `wrangler secret put GRAPH_CLIENT_SECRET` again before then.
 
 ## SEO and discovery
 

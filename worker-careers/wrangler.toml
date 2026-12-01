@@ -13,9 +13,14 @@ GRAPH_CLIENT_ID = "4c1e1a69-cc3c-44f8-948b-49c94e266ad6"   # Entra app "NWS Care
 MAIL_FROM = "candidate@nwsthai.com"
 MAIL_TO = "candidate@nwsthai.com"
 JOBS_URL = "https://nwsthai.com/careers/jobs.json"
+# ALLOW_LOCALHOST = "true"   # local testing only — never enable in production
 
 # Per-IP rate limit: 5 applications per 60 seconds.
 [[ratelimits]]
 name = "RATE_LIMITER"
 namespace_id = "1002"
 simple = { limit = 5, period = 60 }
+
+# Workers Logs: keeps the JSON security events (no personal data) for review.
+[observability]
+enabled = true

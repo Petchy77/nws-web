@@ -4,7 +4,8 @@
 //
 // POST /api/apply   multipart/form-data
 //   jobId, firstName, lastName, birthDate, education, major, email, phone,
-//   turnstileToken, resume (PDF, DOCX or DOC, max 10 MB)
+//   resume (PDF, DOCX or DOC, max 10 MB)
+// Header X-Turnstile-Token carries the Turnstile token so it is verified before the body is read.
 //
 // Resumes up to 3 MB are attached inline (sendMail). Larger files go through a
 // draft + attachment upload session, which needs the "Application Mail.ReadWrite"
@@ -12,18 +13,21 @@
 //
 // Secrets (wrangler secret put): TURNSTILE_SECRET, GRAPH_CLIENT_SECRET
 // Vars (wrangler.toml): GRAPH_TENANT_ID, GRAPH_CLIENT_ID, MAIL_FROM, MAIL_TO, JOBS_URL
+// Local testing only: ALLOW_LOCALHOST = "true" also allows http://localhost:4173 (never set in production).
 
 import rules from "../careers/careers-rules.js";
 
-const ALLOWED_ORIGINS = ["https://nwsthai.com", "https://www.nwsthai.com", "http://localhost:4173"];
+const PRODUCTION_ORIGINS = ["https://nwsthai.com", "https://www.nwsthai.com"];
+const LOCAL_ORIGIN = "http://localhost:4173";
 const GRAPH_TIMEOUT_MS = 15000;
 const INLINE_ATTACHMENT_MAX = 3 * 1024 * 1024; // Graph limit for attachments sent in one request
 const UPLOAD_CHUNK_BYTES = 10 * 320 * 1024; // 3.125 MiB, under the 4 MB per-request limit
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
-    const cors = corsHeaders(origin);
+    const allowed = allowedOrigins(env);
+    const cors = corsHeaders(origin, allowed);
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
@@ -31,21 +35,35 @@ export default {
     if (url.pathname !== "/api/apply" || request.method !== "POST") {
       return json({ ok: false, messageCode: "NOT_FOUND" }, 404, cors);
     }
-    if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, messageCode: "FORBIDDEN_ORIGIN" }, 403, cors);
-
     const referenceId = makeReferenceId();
-    const fail = (status, messageCode) => json({ ok: false, messageCode, referenceId }, status, cors);
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    const country = (request.cf && request.cf.country) || "";
+    const logEvent = (event, fields) => {
+      const p = securityLog(event, fields);
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+    };
+    const fail = (status, messageCode) => {
+      // Security-relevant rejections are logged without personal data (IP is hashed).
+      if (status === 403 || status === 429 || status === 413 || status === 411 || status === 415) {
+        logEvent("application_rejected", { referenceId, status, messageCode, ip, country });
+      }
+      return json({ ok: false, messageCode, referenceId }, status, cors);
+    };
+
+    if (!allowed.includes(origin)) return fail(403, "FORBIDDEN_ORIGIN");
 
     if (!env.TURNSTILE_SECRET || !env.GRAPH_CLIENT_SECRET || !env.GRAPH_TENANT_ID || !env.GRAPH_CLIENT_ID) {
       return fail(503, "EMAIL_DELIVERY_UNAVAILABLE");
     }
 
-    // 1. Size guard before reading the body
-    const declared = Number(request.headers.get("Content-Length") || "0");
+    // 1. Size guard before reading the body. Browsers always send Content-Length for
+    //    FormData uploads, so a missing or oversized one is refused.
+    const declaredHeader = request.headers.get("Content-Length");
+    const declared = Number(declaredHeader);
+    if (!declaredHeader || !Number.isFinite(declared) || declared <= 0) return fail(411, "INVALID_PAYLOAD");
     if (declared > rules.MAX_REQUEST_BYTES) return fail(413, "PAYLOAD_TOO_LARGE");
 
     // 2. Rate limit per IP
-    const ip = request.headers.get("CF-Connecting-IP") || "";
     if (env.RATE_LIMITER) {
       try {
         const { success } = await env.RATE_LIMITER.limit({ key: ip || "unknown" });
@@ -55,7 +73,13 @@ export default {
       }
     }
 
-    // 3. Parse form
+    // 3. Human verification (single-use token), before the body is read
+    const token = request.headers.get("X-Turnstile-Token") || "";
+    if (!token || token.length > 2048) return fail(400, "CAPTCHA_REQUIRED");
+    const human = await verifyTurnstile(env.TURNSTILE_SECRET, token, ip, referenceId);
+    if (!human) return fail(403, "CAPTCHA_FAILED");
+
+    // 4. Parse form
     let form;
     try {
       form = await request.formData();
@@ -63,12 +87,6 @@ export default {
       return fail(400, "INVALID_PAYLOAD");
     }
     const text = (k) => (typeof form.get(k) === "string" ? form.get(k) : "");
-
-    // 4. Human verification (single-use token)
-    const token = text("turnstileToken");
-    if (!token) return fail(400, "CAPTCHA_REQUIRED");
-    const human = await verifyTurnstile(env.TURNSTILE_SECRET, token, ip, referenceId);
-    if (!human) return fail(403, "CAPTCHA_FAILED");
 
     // 5. Applicant fields
     const fieldCheck = rules.validateApplicantFields({
@@ -97,8 +115,14 @@ export default {
     if (!resume || typeof resume === "string") return fail(400, "RESUME_REQUIRED");
     const meta = rules.validateResumeMetadata({ name: resume.name, type: resume.type, size: resume.size });
     if (!meta.ok) return fail(meta.status, meta.messageCode);
-    const bytes = new Uint8Array(await resume.arrayBuffer());
-    const content = await rules.validateResumeDocument(bytes, meta.kind);
+    let bytes;
+    let content;
+    try {
+      bytes = new Uint8Array(await resume.arrayBuffer());
+      content = await rules.validateResumeDocument(bytes, meta.kind);
+    } catch (e) {
+      return fail(415, "RESUME_INVALID_TYPE");
+    }
     if (!content.ok) {
       return fail(content.messageCode === "RESUME_TOO_LARGE" ? 413 : 415, content.messageCode);
     }
@@ -113,6 +137,7 @@ export default {
     if (sent === "uncertain") return fail(504, "EMAIL_DELIVERY_UNCERTAIN");
     if (sent !== "ok") return fail(502, "EMAIL_DELIVERY_UNAVAILABLE");
 
+    logEvent("application_sent", { referenceId, jobId: data.jobId, kind: meta.kind, size: bytes.length, country });
     return json({ ok: true, referenceId, jobId: data.jobId, jobTitle }, 202, cors);
   },
 };
@@ -337,15 +362,34 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function corsHeaders(origin) {
+function allowedOrigins(env) {
+  return env.ALLOW_LOCALHOST === "true" ? PRODUCTION_ORIGINS.concat(LOCAL_ORIGIN) : PRODUCTION_ORIGINS;
+}
+
+function corsHeaders(origin, allowed) {
   const h = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "content-type",
+    "Access-Control-Allow-Headers": "content-type, x-turnstile-token",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
-  if (ALLOWED_ORIGINS.includes(origin)) h["Access-Control-Allow-Origin"] = origin;
+  if (allowed.includes(origin)) h["Access-Control-Allow-Origin"] = origin;
   return h;
+}
+
+// One JSON line per security event (visible in Workers Logs). No names, emails or raw IPs.
+async function securityLog(event, fields) {
+  const out = { event, at: new Date().toISOString() };
+  for (const [k, v] of Object.entries(fields)) {
+    if (k === "ip") out.ipHash = v ? await hashIp(v) : "";
+    else out[k] = v;
+  }
+  console.log(JSON.stringify(out));
+}
+
+async function hashIp(ip) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("nws-careers:" + ip));
+  return Array.from(new Uint8Array(digest).subarray(0, 8), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function json(obj, status, headers) {
