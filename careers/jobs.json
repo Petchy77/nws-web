@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.13",
+  "version": "2026-12-01.14",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:31:16.640Z",
+  "updatedAt": "2026-12-01T15:34:31.472Z",
   "jobs": [
     {
       "id": "it-support",
@@ -101,8 +101,8 @@
         "en": "08:00–17:00"
       },
       "contractDuration": {
-        "th": "ตามข้อตกลงและลักษณะโครงการ",
-        "en": "As agreed based on the project"
+        "th": "1–2 ปี",
+        "en": "1–2 years"
       }
     },
     {
@@ -205,8 +205,8 @@
         "en": "Negotiable based on experience"
       },
       "contractDuration": {
-        "th": "ตามข้อตกลงและลักษณะโครงการ",
-        "en": "As agreed based on the project"
+        "th": "1–2 ปี",
+        "en": "1–2 years"
       },
       "workdays": {
         "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
@@ -351,8 +351,8 @@
         "en": "Negotiable based on experience"
       },
       "contractDuration": {
-        "th": "ตามข้อตกลงและลักษณะโครงการ",
-        "en": "As agreed based on the project"
+        "th": "1–2 ปี",
+        "en": "1–2 years"
       },
       "workdays": {
         "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
@@ -439,8 +439,8 @@
         "en": "Negotiable based on experience"
       },
       "contractDuration": {
-        "th": "ตามข้อตกลงและลักษณะโครงการ",
-        "en": "As agreed based on the project"
+        "th": "1–2 ปี",
+        "en": "1–2 years"
       },
       "workdays": {
         "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
@@ -573,8 +573,8 @@
         "en": "Negotiable based on experience"
       },
       "contractDuration": {
-        "th": "ตามข้อตกลงและลักษณะโครงการ",
-        "en": "As agreed based on the project"
+        "th": "1–2 ปี",
+        "en": "1–2 years"
       },
       "workdays": {
         "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
@@ -721,8 +721,8 @@
         "en": "Negotiable based on experience"
       },
       "contractDuration": {
-        "th": "ตามข้อตกลงและลักษณะโครงการ",
-        "en": "As agreed based on the project"
+        "th": "1–2 ปี",
+        "en": "1–2 years"
       },
       "workdays": {
         "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
