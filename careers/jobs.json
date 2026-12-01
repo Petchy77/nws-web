@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.6",
+  "version": "2026-12-01.7",
   "isSampleData": false,
   "updatedAt": "2026-12-01T15:01:29.937Z",
   "jobs": [
@@ -181,6 +181,63 @@
           "Performance bonus",
           "Annual leave",
           "Annual health checkup"
+        ]
+      },
+      "closesAt": null
+    },
+    {
+      "id": "project-manager",
+      "status": "open",
+      "title": {
+        "th": "Project Manager",
+        "en": "Project Manager"
+      },
+      "summary": {
+        "th": "บริหารโครงการก่อสร้างหรืองานรื้อถอนตั้งแต่เริ่มต้นจนเสร็จสิ้น ดูแลแผนงาน ความเสี่ยง และคุณภาพงาน",
+        "en": "Manage construction or demolition projects from start to finish, overseeing schedules, risks, and work quality."
+      },
+      "duties": {
+        "th": [
+          "ดูแลและบริหารจัดการโครงการก่อสร้างหรืองานรื้อถอนตั้งแต่เริ่มต้นจนเสร็จสิ้น",
+          "จัดทำแผนการดำเนินงานและประเมินความเสี่ยงของโครงการ",
+          "ประสานงานกับทีมงานและผู้ที่เกี่ยวข้องในการดำเนินงานให้เป็นไปตามแผนงาน",
+          "ติดตามและรายงานความก้าวหน้าของโครงการ รวมถึงปัญหาที่เกิดขึ้น",
+          "ตรวจสอบคุณภาพงานและให้คำแนะนำในการพัฒนางาน"
+        ],
+        "en": [
+          "Oversee construction or demolition projects from start to completion.",
+          "Develop project plans and assess project risks.",
+          "Coordinate with teams and stakeholders to keep work on track.",
+          "Monitor and report project progress and issues.",
+          "Inspect work quality and recommend improvements."
+        ]
+      },
+      "requirements": {
+        "th": [
+          "ปริญญาตรีสาขาวิศวกรรมโยธา หรือสาขาที่เกี่ยวข้อง",
+          "อายุไม่เกิน 50 ปี",
+          "มีประสบการณ์ในตำแหน่ง Project Manager และมีประสบการณ์ในงานก่อสร้างหรืองานรื้อถอนอย่างน้อย 5 ปี",
+          "สามารถใช้ AutoCAD, Microsoft Excel และโปรแกรมที่เกี่ยวข้องกับงานก่อสร้างได้",
+          "สามารถปฏิบัติงานหลากหลายสถานที่ตามแต่ละโครงการได้"
+        ],
+        "en": [
+          "Bachelor’s degree in Civil Engineering or a related field.",
+          "Age 50 or under.",
+          "Experience as a Project Manager and at least five years of experience in construction or demolition.",
+          "Proficiency with AutoCAD, Microsoft Excel, and relevant construction software.",
+          "Able to work at different sites depending on the project."
+        ]
+      },
+      "benefits": {
+        "th": [
+          "ประกันสุขภาพ",
+          "ค่าตอบแทนพิเศษ",
+          "เงินโบนัสตามผลงาน"
+        ],
+        "en": [
+          "Health insurance",
+          "Additional compensation",
+          "Performance bonus"
         ]
       },
       "closesAt": null
