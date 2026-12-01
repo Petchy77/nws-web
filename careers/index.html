@@ -12,6 +12,7 @@
   <meta property="og:url" content="https://nwsthai.com/careers/">
   <meta name="nws-careers-api" content="">
   <meta name="nws-careers-allow-sample" content="false">
+  <meta name="nws-turnstile-sitekey" content="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
@@ -115,8 +116,8 @@
         <div class="careers-status is-empty" id="jobs-empty" role="status" hidden>
           <h3><span class="th">ยังไม่มีตำแหน่งที่เปิดรับสมัครในขณะนี้</span><span class="en">No open positions at the moment</span></h3>
           <p>
-            <span class="th">ขณะนี้ยังไม่มีประกาศรับสมัครงานที่เปิดอยู่ โปรดติดตามประกาศใหม่หรือติดต่อเราผ่านหน้าติดต่อ</span>
-            <span class="en">There are currently no active job postings. Please check back later or reach us through the contact page.</span>
+            <span class="th">ขณะนี้ยังไม่มีประกาศรับสมัครงานที่เปิดอยู่ แต่ฝากประวัติไว้กับเราได้ผ่านแบบฟอร์มด้านล่าง ฝ่ายสรรหาจะติดต่อกลับเมื่อมีตำแหน่งที่เหมาะสม</span>
+            <span class="en">There are no active job postings right now, but you can submit your resume using the form below. We will contact you when a suitable role opens.</span>
           </p>
         </div>
 
@@ -139,8 +140,8 @@
           <div class="contact-card">
             <h2 class="section-title" style="font-size:24px;"><span class="th">แบบฟอร์มสมัครงาน</span><span class="en">Job Application Form</span></h2>
             <p class="form-note" style="margin-top:6px;margin-bottom:20px;">
-              <span class="th">กรอกข้อมูลติดต่อและแนบเรซูเม่ PDF 1 ไฟล์ ระบบจะส่งใบสมัครของคุณไปยังฝ่ายสรรหา (candidate@nwsthai.com)</span>
-              <span class="en">Complete your contact details and attach 1 PDF resume. Your application will be forwarded to our recruitment inbox (candidate@nwsthai.com).</span>
+              <span class="th">กรอกข้อมูลและแนบเรซูเม่ PDF 1 ไฟล์ ระบบจะส่งใบสมัครของคุณไปยังฝ่ายสรรหา (candidate@nwsthai.com)</span>
+              <span class="en">Complete the form and attach 1 PDF resume. Your application will be forwarded to our recruitment inbox (candidate@nwsthai.com).</span>
             </p>
 
             <div class="selected-job-banner" id="selected-job-banner" aria-live="polite">
@@ -152,23 +153,43 @@
             <form id="career-application-form" novalidate>
               <div class="form-grid">
                 <div class="field full">
-                  <label for="career-job"><span class="th">ตำแหน่งงาน</span><span class="en">Position</span> <span class="req">*</span></label>
+                  <label for="career-job"><span class="th">ตำแหน่งที่สมัคร</span><span class="en">Position</span> <span class="req">*</span></label>
                   <select id="career-job" name="jobId" required></select>
                 </div>
 
                 <div class="field">
-                  <label for="career-full-name"><span class="th">ชื่อ-นามสกุล</span><span class="en">Full Name</span> <span class="req">*</span></label>
-                  <input id="career-full-name" name="fullName" type="text" autocomplete="name" maxlength="120" required>
+                  <label for="career-first-name"><span class="th">ชื่อ</span><span class="en">First Name</span> <span class="req">*</span></label>
+                  <input id="career-first-name" name="firstName" type="text" autocomplete="given-name" maxlength="120" required>
                 </div>
 
                 <div class="field">
-                  <label for="career-email"><span class="th">อีเมลติดต่อ</span><span class="en">Email Address</span> <span class="req">*</span></label>
-                  <input id="career-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                  <label for="career-last-name"><span class="th">นามสกุล</span><span class="en">Last Name</span> <span class="req">*</span></label>
+                  <input id="career-last-name" name="lastName" type="text" autocomplete="family-name" maxlength="120" required>
+                </div>
+
+                <div class="field">
+                  <label for="career-birth-date"><span class="th">วันเกิด</span><span class="en">Date of Birth</span> <span class="req">*</span></label>
+                  <input id="career-birth-date" name="birthDate" type="date" autocomplete="bday" min="1940-01-01" required>
+                </div>
+
+                <div class="field">
+                  <label for="career-education"><span class="th">วุฒิการศึกษาสูงสุด</span><span class="en">Highest Education</span> <span class="req">*</span></label>
+                  <select id="career-education" name="education" required></select>
                 </div>
 
                 <div class="field full">
-                  <label for="career-phone"><span class="th">เบอร์โทรศัพท์ (ไม่บังคับ)</span><span class="en">Phone Number (Optional)</span></label>
-                  <input id="career-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+                  <label for="career-major"><span class="th">สาขาที่จบ</span><span class="en">Field of Study</span> <span class="req">*</span></label>
+                  <input id="career-major" name="major" type="text" maxlength="120" required>
+                </div>
+
+                <div class="field">
+                  <label for="career-email"><span class="th">อีเมล</span><span class="en">Email Address</span> <span class="req">*</span></label>
+                  <input id="career-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+
+                <div class="field">
+                  <label for="career-phone"><span class="th">เบอร์มือถือ</span><span class="en">Mobile Number</span> <span class="req">*</span></label>
+                  <input id="career-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
                 </div>
 
                 <div class="field full">
@@ -180,11 +201,16 @@
                   <input id="career-resume" name="resume" type="file" accept=".pdf,application/pdf" aria-describedby="career-file-rules career-file-info" required>
                   <p class="file-selected-info" id="career-file-info" aria-live="polite"></p>
                 </div>
+
+                <div class="field full">
+                  <span class="captcha-label"><span class="th">ยืนยันว่าไม่ใช่บอท</span><span class="en">Verify you are human</span> <span class="req">*</span></span>
+                  <div id="career-captcha" class="captcha-box"></div>
+                </div>
               </div>
 
               <div class="privacy-notice" id="data-usage-notice">
-                <span class="th"><strong>การใช้ข้อมูลผู้สมัคร:</strong> ข้อมูลติดต่อและไฟล์เรซูเม่ที่คุณส่งจะถูกใช้เพื่อการพิจารณาคัดเลือกและติดต่อกลับสำหรับการสมัครงานของบริษัท นิว เวิลด์ โซลูชั่นส์ จำกัด โดยส่งตรงไปยังกล่องอีเมลสรรหาบุคลากร (candidate@nwsthai.com) และไม่จัดเก็บไว้ในฐานข้อมูลหน้าเว็บ (ข้อความร่างรอการยืนยันฉบับทางการจาก NWS)</span>
-                <span class="en"><strong>Applicant Data Usage:</strong> Your contact details and attached resume are used strictly to evaluate and respond to your job application at New World Solutions Co., Ltd., and are forwarded directly to candidate@nwsthai.com without storing files in a website database (draft notice awaiting official NWS confirmation).</span>
+                <span class="th"><strong>การใช้ข้อมูลผู้สมัคร:</strong> ข้อมูลส่วนตัว ข้อมูลการศึกษา ข้อมูลติดต่อ และไฟล์เรซูเม่ที่คุณส่งจะถูกใช้เพื่อการพิจารณาคัดเลือกและติดต่อกลับสำหรับการสมัครงานของบริษัท นิว เวิลด์ โซลูชั่นส์ จำกัด โดยส่งตรงไปยังกล่องอีเมลสรรหาบุคลากร (candidate@nwsthai.com) และไม่จัดเก็บไว้ในฐานข้อมูลหน้าเว็บ (ข้อความร่างรอการยืนยันฉบับทางการจาก NWS)</span>
+                <span class="en"><strong>Applicant Data Usage:</strong> Your personal, education, and contact details and attached resume are used strictly to evaluate and respond to your job application at New World Solutions Co., Ltd., and are forwarded directly to candidate@nwsthai.com without storing files in a website database (draft notice awaiting official NWS confirmation).</span>
               </div>
 
               <div style="margin-top:20px;">

@@ -48,6 +48,42 @@ Then set `EMMY_ENDPOINT = "https://nws-emmy.<subdomain>.workers.dev/api/chat"` i
 - Per-IP rate limit: 20 messages/minute.
 - Local test of the AI layer: `http://localhost:4173/?emmy=<worker-url>/api/chat` (override works on localhost only).
 
+## Careers applications
+
+`/careers/` shows open jobs from `careers/jobs.json` and an application form: position (or "general application" when nothing is open), first name, last name, date of birth, highest education, field of study, email, mobile, PDF resume (max 2 MiB) and a Cloudflare Turnstile check. Validation rules are shared by the page and the API in `careers/careers-rules.js`.
+
+The form posts to the `nws-careers` Cloudflare Worker (`worker-careers/`), which checks Turnstile, rate-limits (5 per minute per IP), validates the fields and the PDF, and emails the application with the resume attached to **candidate@nwsthai.com** through Microsoft Graph. Reply in Outlook goes straight to the applicant. Nothing is stored.
+
+The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` metas in `careers/index.html` are filled in.
+
+### One-time setup
+
+1. **Turnstile** (Cloudflare dashboard → Turnstile → Add widget): hostnames `nwsthai.com`, `www.nwsthai.com`; mode Managed. Keep the site key and secret key.
+2. **Entra app** (entra.microsoft.com → App registrations → New registration): name `NWS Careers Mailer`, single tenant. Note the Application (client) ID and Directory (tenant) ID. Under Certificates & secrets, add a client secret. **Do not** add Graph `Mail.Send` under API permissions: that would let the app send as every mailbox.
+3. **Limit the app to the candidate mailbox** (Exchange Online PowerShell, RBAC for Applications). `<OBJECT_ID>` is the Object ID on Entra → Enterprise applications → NWS Careers Mailer:
+
+   ```powershell
+   Connect-ExchangeOnline
+   New-ServicePrincipal -AppId <CLIENT_ID> -ObjectId <OBJECT_ID> -DisplayName "NWS Careers Mailer"
+   New-ManagementScope -Name "NWS Careers Mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'candidate@nwsthai.com'"
+   New-ManagementRoleAssignment -App <CLIENT_ID> -Role "Application Mail.Send" -CustomResourceScope "NWS Careers Mailbox"
+   Test-ServicePrincipalAuthorization -Identity <CLIENT_ID> -Resource candidate@nwsthai.com   # InScope = True
+   ```
+
+4. **Deploy the Worker**: put the tenant and client IDs in `worker-careers/wrangler.toml`, then:
+
+   ```sh
+   cd worker-careers
+   npx wrangler login
+   npx wrangler secret put TURNSTILE_SECRET
+   npx wrangler secret put GRAPH_CLIENT_SECRET
+   npx wrangler deploy        # prints https://nws-careers.<subdomain>.workers.dev
+   ```
+
+5. **Open the form**: in `careers/index.html` set `nws-careers-api` to `https://nws-careers.<subdomain>.workers.dev/api/apply` and `nws-turnstile-sitekey` to the Turnstile site key, then push.
+
+Local test: `http://localhost:4173/careers/?careersApi=<worker-url>/api/apply&sitekey=1x00000000000000000000AA` (Turnstile's always-pass test key; overrides work on localhost only). The client secret expires (default 6 months in Entra), so renew it and run `wrangler secret put GRAPH_CLIENT_SECRET` again before then.
+
 ## SEO and discovery
 
 The site includes a canonical URL, crawl directives, social metadata, organization structured data, `robots.txt`, `sitemap.xml`, and `llms.txt` (a concise plain-language company summary for AI tools that choose to read it).

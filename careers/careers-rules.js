@@ -16,6 +16,7 @@
   var MAX_NAME_LENGTH = 120;
   var MAX_EMAIL_LENGTH = 254;
   var MAX_PHONE_LENGTH = 30;
+  var MAX_MAJOR_LENGTH = 120;
   var MAX_FILENAME_LENGTH = 120;
 
   var MAX_XREF_ENTRIES = 50000;
@@ -68,53 +69,104 @@
     return /[\u0000-\u001f\u007f]/.test(str);
   }
 
-  function validateApplicantFields(fields) {
-    var fullName = typeof fields.fullName === "string" ? fields.fullName.trim() : "";
-    var email = typeof fields.email === "string" ? fields.email.trim() : "";
-    var phone = typeof fields.phone === "string" ? fields.phone.trim() : "";
-    var jobId = typeof fields.jobId === "string" ? fields.jobId.trim() : "";
+  // Applications without a specific opening ("submit your resume")
+  var GENERAL_JOB_ID = "general";
+  var GENERAL_JOB_TITLE = { th: "ฝากประวัติ (ไม่ระบุตำแหน่ง)", en: "General application" };
+
+  // Highest education level options (value -> labels)
+  var EDUCATION_LEVELS = [
+    { value: "below-secondary", th: "ต่ำกว่ามัธยมศึกษาตอนปลาย", en: "Below upper secondary" },
+    { value: "secondary", th: "มัธยมศึกษาตอนปลาย / ปวช.", en: "Upper secondary / Vocational certificate" },
+    { value: "diploma", th: "อนุปริญญา / ปวส.", en: "Diploma / High vocational certificate" },
+    { value: "bachelor", th: "ปริญญาตรี", en: "Bachelor's degree" },
+    { value: "master", th: "ปริญญาโท", en: "Master's degree" },
+    { value: "doctorate", th: "ปริญญาเอก", en: "Doctorate" }
+  ];
+
+  var MIN_APPLICANT_AGE = 15;
+  var MAX_APPLICANT_AGE = 80;
+
+  function findEducationLevel(value) {
+    for (var i = 0; i < EDUCATION_LEVELS.length; i += 1) {
+      if (EDUCATION_LEVELS[i].value === value) return EDUCATION_LEVELS[i];
+    }
+    return null;
+  }
+
+  function cleanText(value) {
+    return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+  }
+
+  // birthDate must be YYYY-MM-DD and give an age between MIN and MAX years.
+  function isValidBirthDate(value, nowMs) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) return false;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var date = new Date(Date.UTC(y, mo - 1, d));
+    if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) return false;
+    var now = new Date(typeof nowMs === "number" && Number.isFinite(nowMs) ? nowMs : Date.now());
+    var age = now.getUTCFullYear() - y;
+    if (now.getUTCMonth() + 1 < mo || (now.getUTCMonth() + 1 === mo && now.getUTCDate() < d)) age -= 1;
+    return age >= MIN_APPLICANT_AGE && age <= MAX_APPLICANT_AGE;
+  }
+
+  function validateApplicantFields(fields, nowMs) {
+    var jobId = cleanText(fields.jobId);
+    var firstName = cleanText(fields.firstName);
+    var lastName = cleanText(fields.lastName);
+    var birthDate = cleanText(fields.birthDate);
+    var education = cleanText(fields.education);
+    var major = cleanText(fields.major);
+    var email = cleanText(fields.email);
+    var phone = cleanText(fields.phone);
 
     if (!jobId || jobId.length > MAX_JOB_ID_LENGTH || hasControlChars(jobId)) {
       return { ok: false, status: 409, messageCode: "JOB_UNAVAILABLE", field: "jobId" };
     }
-    if (!fullName || fullName.length > MAX_NAME_LENGTH || hasControlChars(fullName)) {
-      return {
-        ok: false,
-        status: 400,
-        messageCode: !fullName ? "FULL_NAME_REQUIRED" : "FULL_NAME_INVALID",
-        field: "fullName"
-      };
+    if (!firstName || firstName.length > MAX_NAME_LENGTH || hasControlChars(firstName)) {
+      return { ok: false, status: 400, messageCode: !firstName ? "FIRST_NAME_REQUIRED" : "FIRST_NAME_INVALID", field: "firstName" };
+    }
+    if (!lastName || lastName.length > MAX_NAME_LENGTH || hasControlChars(lastName)) {
+      return { ok: false, status: 400, messageCode: !lastName ? "LAST_NAME_REQUIRED" : "LAST_NAME_INVALID", field: "lastName" };
+    }
+    if (!birthDate) {
+      return { ok: false, status: 400, messageCode: "BIRTH_DATE_REQUIRED", field: "birthDate" };
+    }
+    if (!isValidBirthDate(birthDate, nowMs)) {
+      return { ok: false, status: 400, messageCode: "BIRTH_DATE_INVALID", field: "birthDate" };
+    }
+    if (!findEducationLevel(education)) {
+      return { ok: false, status: 400, messageCode: "EDUCATION_REQUIRED", field: "education" };
+    }
+    if (!major || major.length > MAX_MAJOR_LENGTH || hasControlChars(major)) {
+      return { ok: false, status: 400, messageCode: !major ? "MAJOR_REQUIRED" : "MAJOR_INVALID", field: "major" };
     }
     if (!email || email.length > MAX_EMAIL_LENGTH || hasControlChars(email) || !EMAIL_REGEX.test(email)) {
-      return {
-        ok: false,
-        status: 400,
-        messageCode: !email ? "EMAIL_REQUIRED" : "EMAIL_INVALID",
-        field: "email"
-      };
+      return { ok: false, status: 400, messageCode: !email ? "EMAIL_REQUIRED" : "EMAIL_INVALID", field: "email" };
     }
-    if (phone) {
-      var digitsCount = phone.replace(/\D/g, "").length;
-      if (
-        phone.length > MAX_PHONE_LENGTH ||
-        hasControlChars(phone) ||
-        !PHONE_ALLOWED_REGEX.test(phone) ||
-        digitsCount < 6
-      ) {
-        return {
-          ok: false,
-          status: 400,
-          messageCode: "PHONE_INVALID",
-          field: "phone"
-        };
-      }
+    if (!phone) {
+      return { ok: false, status: 400, messageCode: "PHONE_REQUIRED", field: "phone" };
+    }
+    var digitsCount = phone.replace(/\D/g, "").length;
+    if (
+      phone.length > MAX_PHONE_LENGTH ||
+      hasControlChars(phone) ||
+      !PHONE_ALLOWED_REGEX.test(phone) ||
+      digitsCount < 9 ||
+      digitsCount > 15
+    ) {
+      return { ok: false, status: 400, messageCode: "PHONE_INVALID", field: "phone" };
     }
 
     return {
       ok: true,
       data: {
         jobId: jobId,
-        fullName: fullName,
+        firstName: firstName,
+        lastName: lastName,
+        birthDate: birthDate,
+        education: education,
+        major: major,
         email: email,
         phone: phone
       }
@@ -1338,6 +1390,12 @@
     MAX_EMAIL_LENGTH: MAX_EMAIL_LENGTH,
     MAX_PHONE_LENGTH: MAX_PHONE_LENGTH,
     MAX_FILENAME_LENGTH: MAX_FILENAME_LENGTH,
+    MAX_MAJOR_LENGTH: MAX_MAJOR_LENGTH,
+    GENERAL_JOB_ID: GENERAL_JOB_ID,
+    GENERAL_JOB_TITLE: GENERAL_JOB_TITLE,
+    EDUCATION_LEVELS: EDUCATION_LEVELS,
+    findEducationLevel: findEducationLevel,
+    isValidBirthDate: isValidBirthDate,
     isJobOpen: isJobOpen,
     getOpenJobs: getOpenJobs,
     findOpenJobById: findOpenJobById,

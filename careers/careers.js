@@ -15,13 +15,53 @@
       th: "ตำแหน่งที่เลือกปิดรับสมัครแล้วหรือไม่ถูกต้อง กรุณาเลือกตำแหน่งที่เปิดรับอยู่",
       en: "The selected position is closed or no longer valid. Please choose an open position."
     },
-    FULL_NAME_REQUIRED: {
-      th: "กรุณากรอกชื่อ-นามสกุล",
-      en: "Please enter your full name."
+    FIRST_NAME_REQUIRED: {
+      th: "กรุณากรอกชื่อ",
+      en: "Please enter your first name."
     },
-    FULL_NAME_INVALID: {
-      th: "ชื่อ-นามสกุลมีความยาวหรือรูปแบบไม่ถูกต้อง",
-      en: "Full name exceeds allowed length or contains invalid characters."
+    FIRST_NAME_INVALID: {
+      th: "ชื่อมีความยาวหรือรูปแบบไม่ถูกต้อง",
+      en: "First name exceeds allowed length or contains invalid characters."
+    },
+    LAST_NAME_REQUIRED: {
+      th: "กรุณากรอกนามสกุล",
+      en: "Please enter your last name."
+    },
+    LAST_NAME_INVALID: {
+      th: "นามสกุลมีความยาวหรือรูปแบบไม่ถูกต้อง",
+      en: "Last name exceeds allowed length or contains invalid characters."
+    },
+    BIRTH_DATE_REQUIRED: {
+      th: "กรุณาระบุวันเกิด",
+      en: "Please enter your date of birth."
+    },
+    BIRTH_DATE_INVALID: {
+      th: "วันเกิดไม่ถูกต้อง กรุณาตรวจสอบวัน เดือน และปีเกิด (ค.ศ.)",
+      en: "Please enter a valid date of birth."
+    },
+    EDUCATION_REQUIRED: {
+      th: "กรุณาเลือกวุฒิการศึกษาสูงสุด",
+      en: "Please select your highest education level."
+    },
+    MAJOR_REQUIRED: {
+      th: "กรุณากรอกสาขาที่จบ",
+      en: "Please enter your field of study."
+    },
+    MAJOR_INVALID: {
+      th: "สาขาที่จบมีความยาวหรือรูปแบบไม่ถูกต้อง",
+      en: "Field of study exceeds allowed length or contains invalid characters."
+    },
+    PHONE_REQUIRED: {
+      th: "กรุณากรอกเบอร์มือถือ",
+      en: "Please enter your mobile number."
+    },
+    CAPTCHA_REQUIRED: {
+      th: "กรุณายืนยันว่าไม่ใช่บอทก่อนส่งใบสมัคร",
+      en: "Please complete the human verification before submitting."
+    },
+    CAPTCHA_FAILED: {
+      th: "การยืนยันว่าไม่ใช่บอทไม่ผ่านหรือหมดอายุ กรุณายืนยันใหม่แล้วส่งอีกครั้ง",
+      en: "Human verification failed or expired. Please verify again and resubmit."
     },
     EMAIL_REQUIRED: {
       th: "กรุณากรอกอีเมลติดต่อ",
@@ -32,8 +72,8 @@
       en: "Please enter a valid email address."
     },
     PHONE_INVALID: {
-      th: "รูปแบบเบอร์โทรศัพท์ไม่ถูกต้อง",
-      en: "Please enter a valid phone number."
+      th: "รูปแบบเบอร์มือถือไม่ถูกต้อง (9–15 หลัก)",
+      en: "Please enter a valid mobile number (9–15 digits)."
     },
     RESUME_REQUIRED: {
       th: "กรุณาแนบไฟล์เรซูเม่ PDF",
@@ -102,7 +142,12 @@
   var jobSelectEl = document.getElementById("career-job");
   var selectedTitleEl = document.getElementById("selected-job-title");
   var selectedIdEl = document.getElementById("selected-job-id");
-  var fullNameEl = document.getElementById("career-full-name");
+  var firstNameEl = document.getElementById("career-first-name");
+  var lastNameEl = document.getElementById("career-last-name");
+  var birthDateEl = document.getElementById("career-birth-date");
+  var educationEl = document.getElementById("career-education");
+  var majorEl = document.getElementById("career-major");
+  var captchaEl = document.getElementById("career-captcha");
   var emailEl = document.getElementById("career-email");
   var phoneEl = document.getElementById("career-phone");
   var resumeEl = document.getElementById("career-resume");
@@ -114,12 +159,31 @@
 
   var openJobs = [];
   var isSubmitting = false;
+  var turnstileWidgetId = null;
+  var turnstileToken = "";
+  var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+  function localOverride(name) {
+    if (!isLocalHost) return "";
+    try {
+      return new URLSearchParams(location.search).get(name) || "";
+    } catch (e) {
+      return "";
+    }
+  }
 
   function currentLang() {
     return document.documentElement.classList.contains("lang-th") ? "th" : "en";
   }
 
+  function resolveTurnstileSiteKey() {
+    if (localOverride("sitekey")) return localOverride("sitekey");
+    var meta = document.querySelector('meta[name="nws-turnstile-sitekey"]');
+    return meta && meta.content ? meta.content.trim() : "";
+  }
+
   function resolveApiUrl() {
+    if (localOverride("careersApi")) return localOverride("careersApi");
     if (typeof window.NWS_CAREERS_API_URL === "string" && window.NWS_CAREERS_API_URL.trim()) {
       return window.NWS_CAREERS_API_URL.trim();
     }
@@ -184,7 +248,7 @@
     emptyEl.hidden = state !== "empty";
     if (notLiveEl) notLiveEl.hidden = state !== "not-live";
     jobsGridEl.hidden = state !== "ready";
-    applySectionEl.hidden = state !== "ready";
+    applySectionEl.hidden = state !== "ready" && state !== "empty";
   }
 
   function clearFeedback() {
@@ -244,7 +308,10 @@
     }
 
     selectedTitleEl.textContent = "";
-    if (selected) {
+    if (!selected && jobId === rules.GENERAL_JOB_ID) {
+      selectedTitleEl.appendChild(bilingualSpan(rules.GENERAL_JOB_TITLE.th, rules.GENERAL_JOB_TITLE.en));
+      selectedIdEl.textContent = "";
+    } else if (selected) {
       selectedTitleEl.appendChild(bilingualSpan(selected.title.th, selected.title.en));
       selectedIdEl.textContent = "ID: " + selected.id;
     } else {
@@ -260,7 +327,8 @@
 
   function syncSelectOptionLabels() {
     var lang = currentLang();
-    Array.prototype.forEach.call(jobSelectEl.options, function (opt) {
+    var options = Array.prototype.slice.call(jobSelectEl.options).concat(Array.prototype.slice.call(educationEl.options));
+    options.forEach(function (opt) {
       var th = opt.getAttribute("data-th");
       var en = opt.getAttribute("data-en");
       if (th && en) {
@@ -277,7 +345,7 @@
     if (scrollToForm) {
       applySectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(function () {
-        fullNameEl.focus({ preventScroll: true });
+        firstNameEl.focus({ preventScroll: true });
       }, 250);
     }
   }
@@ -373,9 +441,65 @@
       jobSelectEl.appendChild(opt);
     });
 
+    var generalOpt = document.createElement("option");
+    generalOpt.value = rules.GENERAL_JOB_ID;
+    generalOpt.setAttribute("data-th", rules.GENERAL_JOB_TITLE.th);
+    generalOpt.setAttribute("data-en", rules.GENERAL_JOB_TITLE.en);
+    jobSelectEl.appendChild(generalOpt);
+
     syncSelectOptionLabels();
-    if (jobs.length > 0) {
-      selectJob(jobs[0].id, false);
+    selectJob(jobs.length > 0 ? jobs[0].id : rules.GENERAL_JOB_ID, false);
+  }
+
+  function renderEducationOptions() {
+    educationEl.textContent = "";
+    var placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.setAttribute("data-th", "เลือกวุฒิการศึกษา");
+    placeholder.setAttribute("data-en", "Select education level");
+    educationEl.appendChild(placeholder);
+    rules.EDUCATION_LEVELS.forEach(function (level) {
+      var opt = document.createElement("option");
+      opt.value = level.value;
+      opt.setAttribute("data-th", level.th);
+      opt.setAttribute("data-en", level.en);
+      educationEl.appendChild(opt);
+    });
+  }
+
+  function todayInBangkok() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  /* ---- Cloudflare Turnstile (human verification) ---- */
+  function loadTurnstile(siteKey) {
+    if (turnstileWidgetId !== null || !captchaEl) return;
+    window.nwsCareersTurnstileReady = function () {
+      if (!window.turnstile || turnstileWidgetId !== null) return;
+      turnstileWidgetId = window.turnstile.render(captchaEl, {
+        sitekey: siteKey,
+        action: "careers-apply",
+        language: currentLang(),
+        callback: function (token) { turnstileToken = token; },
+        "expired-callback": function () { turnstileToken = ""; },
+        "error-callback": function () { turnstileToken = ""; }
+      });
+    };
+    var script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nwsCareersTurnstileReady";
+    script.async = true;
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  function resetTurnstile() {
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidgetId !== null) {
+      try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
     }
   }
 
@@ -394,9 +518,10 @@
         }
 
         var apiUrl = resolveApiUrl();
+        var siteKey = resolveTurnstileSiteKey();
         var allowSample = isSampleAllowed();
 
-        if (!apiUrl || (data.isSampleData === true && !allowSample)) {
+        if (!apiUrl || !siteKey || (data.isSampleData === true && !allowSample)) {
           sampleNoticeEl.hidden = true;
           openJobs = [];
           setSectionState("not-live");
@@ -405,12 +530,9 @@
 
         sampleNoticeEl.hidden = !data.isSampleData;
         openJobs = rules.getOpenJobs(data, Date.now(), { allowSampleData: allowSample });
-        if (openJobs.length === 0) {
-          setSectionState("empty");
-          return;
-        }
         renderJobs(openJobs);
-        setSectionState("ready");
+        loadTurnstile(siteKey);
+        setSectionState(openJobs.length === 0 ? "empty" : "ready");
       })
       .catch(function () {
         sampleNoticeEl.hidden = true;
@@ -496,18 +618,27 @@
     var selectedFile = resumeEl.files && resumeEl.files[0] ? resumeEl.files[0] : null;
     var fieldCheck = rules.validateApplicantFields({
       jobId: jobSelectEl.value,
-      fullName: fullNameEl.value,
+      firstName: firstNameEl.value,
+      lastName: lastNameEl.value,
+      birthDate: birthDateEl.value,
+      education: educationEl.value,
+      major: majorEl.value,
       email: emailEl.value,
       phone: phoneEl.value
     });
 
     if (!fieldCheck.ok) {
       showFeedback("is-error", fieldCheck.messageCode);
-      var targetEl =
-        fieldCheck.field === "fullName" ? fullNameEl :
-        fieldCheck.field === "email" ? emailEl :
-        fieldCheck.field === "phone" ? phoneEl : jobSelectEl;
-      targetEl.focus();
+      var fieldEls = {
+        firstName: firstNameEl,
+        lastName: lastNameEl,
+        birthDate: birthDateEl,
+        education: educationEl,
+        major: majorEl,
+        email: emailEl,
+        phone: phoneEl
+      };
+      (fieldEls[fieldCheck.field] || jobSelectEl).focus();
       return;
     }
 
@@ -522,13 +653,16 @@
       return;
     }
 
-    var formData = new FormData();
-    formData.append("jobId", fieldCheck.data.jobId);
-    formData.append("fullName", fieldCheck.data.fullName);
-    formData.append("email", fieldCheck.data.email);
-    if (fieldCheck.data.phone) {
-      formData.append("phone", fieldCheck.data.phone);
+    if (!turnstileToken) {
+      showFeedback("is-error", "CAPTCHA_REQUIRED");
+      return;
     }
+
+    var formData = new FormData();
+    Object.keys(fieldCheck.data).forEach(function (key) {
+      formData.append(key, fieldCheck.data[key]);
+    });
+    formData.append("turnstileToken", turnstileToken);
     formData.append("resume", selectedFile, selectedFile.name);
 
     var controller = typeof AbortController === "function" ? new AbortController() : null;
@@ -563,9 +697,7 @@
           });
           formEl.reset();
           fileInfoEl.textContent = "";
-          if (openJobs.length > 0) {
-            selectJob(result.body.jobId || openJobs[0].id, false);
-          }
+          selectJob(openJobs.length > 0 ? openJobs[0].id : rules.GENERAL_JOB_ID, false);
           return;
         }
 
@@ -587,9 +719,14 @@
       })
       .finally(function () {
         if (timeoutId) clearTimeout(timeoutId);
+        // Turnstile tokens are single-use: always get a fresh one for the next attempt
+        resetTurnstile();
         setSubmittingState(false);
       });
   });
 
+  renderEducationOptions();
+  syncSelectOptionLabels();
+  birthDateEl.max = todayInBangkok();
   loadJobs();
 })();
