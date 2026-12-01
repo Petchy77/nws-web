@@ -76,8 +76,11 @@ export default {
     // 3. Human verification (single-use token), before the body is read
     const token = request.headers.get("X-Turnstile-Token") || "";
     if (!token || token.length > 2048) return fail(400, "CAPTCHA_REQUIRED");
-    const human = await verifyTurnstile(env.TURNSTILE_SECRET, token, ip);
-    if (!human) return fail(403, "CAPTCHA_FAILED");
+    const verificationError = await verifyTurnstile(env.TURNSTILE_SECRET, token, ip);
+    if (verificationError) {
+      logEvent("turnstile_rejected", { referenceId, reason: verificationError });
+      return fail(403, "CAPTCHA_FAILED");
+    }
 
     // 4. Parse form
     let form;
@@ -152,9 +155,16 @@ async function verifyTurnstile(secret, token, ip) {
     if (ip) body.append("remoteip", ip);
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
     const out = await res.json();
-    return Boolean(out && out.success && (!out.action || out.action === "careers-apply"));
+    if (!res.ok) return `siteverify-http-${res.status}`;
+    if (out?.success === true) {
+      return !out.action || out.action === "careers-apply" ? null : "action-mismatch";
+    }
+    const codes = out?.["error-codes"];
+    return Array.isArray(codes)
+      ? codes.filter((code) => typeof code === "string" && /^[a-z-]{1,64}$/.test(code)).slice(0, 5).join(",") || "unknown"
+      : "unknown";
   } catch (e) {
-    return false;
+    return "siteverify-request-failed";
   }
 }
 
