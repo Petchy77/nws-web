@@ -410,19 +410,30 @@
       summary.appendChild(bilingualSpan(job.summary.th, job.summary.en));
       card.appendChild(summary);
 
-      var reqTh = job.requirements && Array.isArray(job.requirements.th) ? job.requirements.th : [];
-      var reqEn = job.requirements && Array.isArray(job.requirements.en) ? job.requirements.en : [];
-      var reqCount = Math.max(reqTh.length, reqEn.length);
-      if (reqCount > 0) {
+      var details = document.createElement("details");
+      var detailsLabel = document.createElement("summary");
+      detailsLabel.appendChild(bilingualSpan("ดูรายละเอียดงาน", "View job details"));
+      details.appendChild(detailsLabel);
+      function appendJobList(items, titleTh, titleEn) {
+        var th = items && Array.isArray(items.th) ? items.th : [];
+        var en = items && Array.isArray(items.en) ? items.en : [];
+        var count = Math.max(th.length, en.length);
+        if (!count) return;
+        var heading = document.createElement("h4");
+        heading.appendChild(bilingualSpan(titleTh, titleEn));
+        details.appendChild(heading);
         var ul = document.createElement("ul");
         ul.className = "job-reqs";
-        for (var i = 0; i < reqCount; i += 1) {
+        for (var i = 0; i < count; i += 1) {
           var li = document.createElement("li");
-          li.appendChild(bilingualSpan(reqTh[i] || reqEn[i], reqEn[i] || reqTh[i]));
+          li.appendChild(bilingualSpan(th[i] || en[i], en[i] || th[i]));
           ul.appendChild(li);
         }
-        card.appendChild(ul);
+        details.appendChild(ul);
       }
+      appendJobList(job.duties, "หน้าที่รับผิดชอบ", "Responsibilities");
+      appendJobList(job.requirements, "คุณสมบัติ", "Qualifications");
+      if (details.childElementCount > 1) card.appendChild(details);
 
       var deadline = formatDeadline(job.closesAt);
       if (deadline) {

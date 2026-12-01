@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.2",
+  "version": "2026-12-01.3",
   "isSampleData": false,
   "updatedAt": "2026-12-01T21:50:35+07:00",
   "jobs": [
@@ -7,12 +7,20 @@
       "id": "it-support",
       "status": "open",
       "title": {
-        "th": "IT Support (ตัวอย่าง)",
-        "en": "IT Support (Sample)"
+        "th": "IT Support",
+        "en": "IT Support"
       },
       "summary": {
         "th": "เงินเดือน 20,000 บาทต่อเดือน ดูแลและแก้ไขปัญหาคอมพิวเตอร์ ซอฟต์แวร์ และเครือข่ายเบื้องต้นให้ผู้ใช้งาน",
         "en": "Salary: THB 20,000 per month. Help users troubleshoot computers, software, and basic network issues."
+      },
+      "duties": {
+        "th": ["วิเคราะห์และแก้ปัญหาฮาร์ดแวร์ ซอฟต์แวร์ และเครือข่ายเบื้องต้น", "ติดตั้งและอัปเดตอุปกรณ์และโปรแกรมสำหรับผู้ใช้งาน", "ช่วยเหลือผู้ใช้งานทางโทรศัพท์และแบบรีโมต พร้อมบันทึกและติดตามงานผ่านระบบ Ticket"],
+        "en": ["Diagnose and troubleshoot hardware, software, and basic network issues.", "Install and update user devices and applications.", "Support users by phone and remotely, and track issues through the ticketing system."]
+      },
+      "requirements": {
+        "th": ["มีความรู้พื้นฐานด้านคอมพิวเตอร์ ระบบปฏิบัติการ และเครือข่าย", "สื่อสารกับผู้ใช้งานได้ชัดเจนและประสานงานกับทีมได้ดี"],
+        "en": ["Working knowledge of computers, operating systems, and basic networking.", "Clear communication with users and effective coordination with the team."]
       },
       "closesAt": null
     }
