@@ -1,11 +1,13 @@
 {
-  "version": "2026-12-01.4",
+  "version": "2026-12-01.5",
   "isSampleData": false,
   "updatedAt": "2026-12-01T15:01:29.937Z",
   "jobs": [
     {
       "id": "it-support",
       "status": "open",
+      "employmentType": { "th": "Full-time", "en": "Full-time" },
+      "location": { "th": "ปทุมธานี, ประเทศไทย", "en": "Pathum Thani, Thailand" },
       "title": {
         "th": "IT Support",
         "en": "IT Support"
@@ -91,6 +93,8 @@
     {
       "id": "application-support",
       "status": "open",
+      "employmentType": { "th": "Full-time", "en": "Full-time" },
+      "location": { "th": "ปทุมธานี, ประเทศไทย", "en": "Pathum Thani, Thailand" },
       "title": {
         "th": "Application Support",
         "en": "Application Support"
