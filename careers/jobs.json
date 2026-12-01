@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.10",
+  "version": "2026-12-01.11",
   "isSampleData": false,
   "updatedAt": "2026-12-01T15:13:47.572Z",
   "jobs": [
@@ -496,6 +496,125 @@
               "Strong English skills for reading technical manuals, working with global MES vendors, and collaborating with regional IT and engineering teams.",
               "Bridge communication between factory operators and engineers without an IT background and software developers.",
               "Detail-oriented and analytical, with the configuration accuracy needed to prevent misprocessing or scrapping high-value semiconductor lots."
+            ]
+          }
+        }
+      ],
+      "closesAt": null
+    },
+    {
+      "id": "field-service-engineer",
+      "status": "open",
+      "title": {
+        "th": "Field Service Engineer (FSE)",
+        "en": "Field Service Engineer (FSE)"
+      },
+      "summary": {
+        "th": "ติดตั้ง บำรุงรักษา และวิเคราะห์ปัญหาเครื่องจักรเซมิคอนดักเตอร์ พร้อมสนับสนุนลูกค้าหน้างาน",
+        "en": "Install, maintain, and troubleshoot semiconductor manufacturing equipment and provide on-site customer support."
+      },
+      "employmentType": {
+        "th": "Full-time",
+        "en": "Full-time"
+      },
+      "location": {
+        "th": "ปทุมธานี, ประเทศไทย",
+        "en": "Pathum Thani, Thailand"
+      },
+      "overview": {
+        "th": [
+          "ทำงานด้านเครื่องจักรเซมิคอนดักเตอร์ในอุตสาหกรรมที่มีผู้ผลิตอุปกรณ์ เช่น Applied Materials, Lam Research, ASML, Tokyo Electron, KLA, Kulicke & Soffa, ASMPT และ Teradyne"
+        ],
+        "en": [
+          "Work in the semiconductor equipment industry, which includes vendors such as Applied Materials, Lam Research, ASML, Tokyo Electron, KLA, Kulicke & Soffa, ASMPT, and Teradyne."
+        ]
+      },
+      "sections": [
+        {
+          "heading": {
+            "th": "การศึกษาและประสบการณ์",
+            "en": "Education & Experience"
+          },
+          "items": {
+            "th": [
+              "ปริญญาตรีหรือ ปวส. ด้านไฟฟ้า อิเล็กทรอนิกส์ เมคคาทรอนิกส์ เครื่องกล หุ่นยนต์ หรือสาขาเทคนิคที่เกี่ยวข้อง",
+              "ประสบการณ์ 0–5 ปีขึ้นไป ยินดีรับผู้จบใหม่ที่มีพื้นฐานวิศวกรรมแข็งแรง รวมถึงช่างและวิศวกรจากโรงงานเซมิคอนดักเตอร์หรือ OSAT",
+              "มีประสบการณ์ลงมือแก้ปัญหาระบบไฟฟ้ากล หุ่นยนต์ นิวเมติกส์ ระบบสุญญากาศ หรือเครื่องจักรอัตโนมัติความแม่นยำสูง"
+            ],
+            "en": [
+              "Bachelor’s degree or Higher Vocational Diploma in electrical, electronics, mechatronics, mechanical, or robotics engineering, or a related technical field.",
+              "0–5+ years of experience. Recent graduates with strong engineering fundamentals and experienced semiconductor fab or OSAT technicians and engineers are welcome.",
+              "Hands-on troubleshooting of electromechanical, robotic, pneumatic, vacuum, or precision automation systems."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ทักษะด้านเครื่องจักรและความปลอดภัย",
+            "en": "Core Technical & Hardware Skills"
+          },
+          "items": {
+            "th": [
+              "ติดตั้ง ทดสอบเดินเครื่อง บำรุงรักษาเชิงป้องกัน สอบเทียบ และซ่อมเครื่องจักร เช่น เครื่องประมวลผลเวเฟอร์ เครื่อง Die Bonder, Wire Bonder หรือเครื่องทดสอบอัตโนมัติ",
+              "อ่านแผนผังไฟฟ้า แบบเครื่องกล และ P&ID เพื่อวิเคราะห์ต้นเหตุของปัญหาฮาร์ดแวร์หรือซอฟต์แวร์",
+              "คุ้นเคยกับ Cleanroom การสวมชุดและการป้องกัน ESD และปฏิบัติตาม EHS เช่น LOTO และข้อกำหนดการจัดการก๊าซหรือสารเคมีอันตราย"
+            ],
+            "en": [
+              "Install, commission, perform preventive maintenance, calibrate, and repair wafer processing tools, die bonders, wire bonders, or automated test equipment.",
+              "Interpret electrical schematics, mechanical blueprints, and piping and instrumentation diagrams (P&IDs) to isolate hardware or software faults.",
+              "Follow cleanroom gowning, ESD protection, and EHS procedures, including lockout/tagout (LOTO) and safe handling of hazardous gases and chemicals."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ซอฟต์แวร์และระบบควบคุม",
+            "en": "Software & Control Systems"
+          },
+          "items": {
+            "th": [
+              "มีความรู้พื้นฐานถึงระดับกลางด้าน PLC, เซอร์โวมอเตอร์, เซนเซอร์, ระบบควบคุมการเคลื่อนที่ และระบบวิชัน",
+              "วิเคราะห์บันทึกข้อผิดพลาด ใช้ซอฟต์แวร์วินิจฉัย และอัปเกรดหรือติดตั้งแพตช์ให้ตัวควบคุมเครื่องจักร"
+            ],
+            "en": [
+              "Basic to intermediate knowledge of PLCs, servo motors, sensors, motion control, and vision systems.",
+              "Analyze machine error logs, run diagnostic software, and apply software upgrades or patches to tool controllers."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "การดูแลลูกค้าและการปฏิบัติงาน",
+            "en": "Customer-Facing & Operational Skills"
+          },
+          "items": {
+            "th": [
+              "สื่อสารและบริหารความคาดหวังของลูกค้าหน้างานอย่างมืออาชีพเมื่อเครื่องจักรหยุดทำงาน ตัวอย่างโรงงานในอุตสาหกรรม ได้แก่ Infineon, onsemi, Hana และ UTAC",
+              "จัดทำรายงานบริการ รายงานวิเคราะห์สาเหตุแบบ 8D และบันทึกการใช้ชิ้นส่วนอะไหล่",
+              "ทำงานเป็นเวลายืดหยุ่นและเข้าเวร on-call ตลอด 24 ชั่วโมงได้ พร้อมเดินทางในและต่างประเทศ เช่น ไต้หวัน สิงคโปร์ สหรัฐฯ หรือยุโรป เพื่ออบรมและสนับสนุนงานต่างไซต์"
+            ],
+            "en": [
+              "Communicate tactfully and manage customer expectations during critical downtime at customer sites. Industry examples include Infineon, onsemi, Hana, and UTAC.",
+              "Write clear service reports and 8D root-cause analyses, and maintain spare-parts consumption logs.",
+              "Work flexible hours, participate in 24/7 on-call coverage, and travel domestically or internationally, including to Taiwan, Singapore, the US, or Europe, for training and cross-site support."
+            ]
+          }
+        },
+        {
+          "heading": {
+            "th": "ภาษาและทักษะการทำงาน",
+            "en": "Language & Soft Skills"
+          },
+          "items": {
+            "th": [
+              "ใช้ภาษาอังกฤษได้ดีทั้งอ่าน เขียน และพูด เพื่ออ่านคู่มือ เปิด ticket กับทีมวิศวกรรมระดับ Tier 2/3 และอบรมต่างประเทศ",
+              "ภาษาจีนกลางหรือภาษาญี่ปุ่นเป็นข้อได้เปรียบในการทำงานกับผู้ผลิตอุปกรณ์จากไต้หวันหรือญี่ปุ่น",
+              "รับมือกับแรงกดดันเมื่อเครื่องจักรขัดข้อง แก้ปัญหาเป็นระบบ และสามารถยืนหรือทำงานใน Cleanroom เป็นเวลานานได้"
+            ],
+            "en": [
+              "Good spoken and written English is required for technical manuals, tickets with global Tier 2/3 engineering teams, and overseas training.",
+              "Mandarin Chinese or Japanese is an advantage when working with Taiwanese or Japanese equipment vendors.",
+              "Stay calm during critical equipment downtime, troubleshoot systematically, and be able to stand or work in a cleanroom for extended shifts."
             ]
           }
         }
