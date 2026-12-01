@@ -8,8 +8,8 @@ workers_dev = true
 #   npx wrangler secret put TURNSTILE_SECRET      # Cloudflare Turnstile widget secret key
 #   npx wrangler secret put GRAPH_CLIENT_SECRET   # Entra app registration client secret
 [vars]
-GRAPH_TENANT_ID = ""   # Entra Directory (tenant) ID
-GRAPH_CLIENT_ID = ""   # Entra Application (client) ID
+GRAPH_TENANT_ID = "f8fb1a1c-0ad8-46f6-a1c3-00f2321d8ff5"   # Entra Directory (tenant) ID
+GRAPH_CLIENT_ID = "4c1e1a69-cc3c-44f8-948b-49c94e266ad6"   # Entra app "NWS Careers Mailer"
 MAIL_FROM = "candidate@nwsthai.com"
 MAIL_TO = "candidate@nwsthai.com"
 JOBS_URL = "https://nwsthai.com/careers/jobs.json"
