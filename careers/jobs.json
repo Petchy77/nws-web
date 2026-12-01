@@ -1,6 +1,20 @@
 {
-  "version": "2026-12-01.1",
+  "version": "2026-12-01.2",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T09:45:00+07:00",
-  "jobs": []
+  "updatedAt": "2026-12-01T21:50:35+07:00",
+  "jobs": [
+    {
+      "id": "it-support",
+      "status": "open",
+      "title": {
+        "th": "IT Support (ตัวอย่าง)",
+        "en": "IT Support (Sample)"
+      },
+      "summary": {
+        "th": "เงินเดือน 20,000 บาทต่อเดือน ดูแลและแก้ไขปัญหาคอมพิวเตอร์ ซอฟต์แวร์ และเครือข่ายเบื้องต้นให้ผู้ใช้งาน",
+        "en": "Salary: THB 20,000 per month. Help users troubleshoot computers, software, and basic network issues."
+      },
+      "closesAt": null
+    }
+  ]
 }
