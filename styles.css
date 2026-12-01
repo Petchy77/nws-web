@@ -815,6 +815,28 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .section-title.form-title { font-size: 24px; }
 .form-note.form-intro { margin-top: 6px; margin-bottom: 20px; }
 .form-submit-row { margin-top: 20px; }
+#career-submit-status:not(:empty) {
+  display: block;
+  margin-top: 8px;
+}
+#career-submit[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.55em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.08em;
+  animation: career-submit-spin 0.8s linear infinite;
+}
+@keyframes career-submit-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #career-submit[aria-busy="true"]::before { animation: none; }
+}
 
 /* Hidden when the page is loaded inside another site's frame (see script.js) */
 html.nws-framed { display: none !important; }

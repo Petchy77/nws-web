@@ -597,6 +597,11 @@
     isSubmitting = submitting;
     submitBtnEl.disabled = submitting;
     submitBtnEl.setAttribute("aria-busy", submitting ? "true" : "false");
+    var status = document.getElementById("career-submit-status");
+    status.textContent = "";
+    if (submitting) {
+      status.appendChild(bilingualSpan("กำลังตรวจไฟล์และส่งใบสมัคร กรุณารอสักครู่", "Checking your file and sending your application. Please wait."));
+    }
     submitBtnEl.textContent = "";
     if (submitting) {
       submitBtnEl.appendChild(bilingualSpan("กำลังส่งใบสมัคร...", "Submitting application..."));
