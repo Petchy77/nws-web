@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01.14",
+  "version": "2026-12-01.15",
   "isSampleData": false,
-  "updatedAt": "2026-12-01T15:34:31.472Z",
+  "updatedAt": "2026-12-01T15:34:56.994Z",
   "jobs": [
     {
       "id": "it-support",
@@ -209,12 +209,12 @@
         "en": "1–2 years"
       },
       "workdays": {
-        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
-        "en": "Monday–Friday or according to the project schedule"
+        "th": "จันทร์–ศุกร์",
+        "en": "Monday–Friday"
       },
       "workHours": {
-        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
-        "en": "08:00–17:00 or according to the project schedule"
+        "th": "08:00–17:00 น.",
+        "en": "08:00–17:00"
       }
     },
     {
@@ -355,12 +355,12 @@
         "en": "1–2 years"
       },
       "workdays": {
-        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
-        "en": "Monday–Friday or according to the project schedule"
+        "th": "จันทร์–ศุกร์",
+        "en": "Monday–Friday"
       },
       "workHours": {
-        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
-        "en": "08:00–17:00 or according to the project schedule"
+        "th": "08:00–17:00 น.",
+        "en": "08:00–17:00"
       }
     },
     {
@@ -443,12 +443,12 @@
         "en": "1–2 years"
       },
       "workdays": {
-        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
-        "en": "Monday–Friday or according to the project schedule"
+        "th": "จันทร์–ศุกร์",
+        "en": "Monday–Friday"
       },
       "workHours": {
-        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
-        "en": "08:00–17:00 or according to the project schedule"
+        "th": "08:00–17:00 น.",
+        "en": "08:00–17:00"
       }
     },
     {
@@ -577,12 +577,12 @@
         "en": "1–2 years"
       },
       "workdays": {
-        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
-        "en": "Monday–Friday or according to the project schedule"
+        "th": "จันทร์–ศุกร์",
+        "en": "Monday–Friday"
       },
       "workHours": {
-        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
-        "en": "08:00–17:00 or according to the project schedule"
+        "th": "08:00–17:00 น.",
+        "en": "08:00–17:00"
       },
       "benefits": {
         "th": [
@@ -725,12 +725,12 @@
         "en": "1–2 years"
       },
       "workdays": {
-        "th": "จันทร์–ศุกร์ หรือตามตารางของโครงการ",
-        "en": "Monday–Friday or according to the project schedule"
+        "th": "จันทร์–ศุกร์",
+        "en": "Monday–Friday"
       },
       "workHours": {
-        "th": "08:00–17:00 น. หรือตามตารางของโครงการ",
-        "en": "08:00–17:00 or according to the project schedule"
+        "th": "08:00–17:00 น.",
+        "en": "08:00–17:00"
       },
       "benefits": {
         "th": [
