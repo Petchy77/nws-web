@@ -69,7 +69,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 900) {
+      if (!window.matchMedia("(max-width: 1024px)").matches) {
         closeMenu(false);
       }
     });
