@@ -498,7 +498,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .header-cta { padding: 10px 14px; font-size: 14px; white-space: nowrap; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .site-nav {
     display: none;
     position: absolute;
