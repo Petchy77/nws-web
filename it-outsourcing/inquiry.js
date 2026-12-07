@@ -1,5 +1,11 @@
 (() => {
   const form = document.getElementById("staffing-form");
+  const role = form.elements.namedItem("role");
+  document.querySelectorAll("[data-staffing-role]").forEach((link) => {
+    link.addEventListener("click", () => {
+      role.value = link.dataset.staffingRole;
+    });
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);

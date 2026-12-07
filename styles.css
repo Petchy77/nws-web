@@ -570,6 +570,40 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .job-filters { margin-block: 0 24px; }
 .job-filters[hidden], .job-card[hidden], .staffing-form[hidden] { display: none; }
 .staffing-form { max-width: 760px; margin-block: 20px; }
+.staffing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.staffing-hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.staffing-hero .hero-actions { margin-top: 24px; }
+.staffing-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 28px 20px;
+}
+.staffing-roles article {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 18px;
+  border-top: 2px solid var(--blue);
+}
+.staffing-roles article a { margin-top: auto; color: var(--blue); text-decoration: underline; }
+.staffing-process { max-width: 760px; margin: 24px 0 0; padding-inline-start: 24px; }
+.staffing-process li { padding-inline-start: 8px; margin-bottom: 18px; }
+.staffing-process p { margin-top: 4px; }
+@media (max-width: 760px) {
+  .staffing-hero, .staffing-roles { grid-template-columns: minmax(0, 1fr); }
+}
 #staffing-request { scroll-margin-top: 110px; }
 .job-facts {
   display: grid;
