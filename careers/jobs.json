@@ -103,7 +103,8 @@
       "contractDuration": {
         "th": "1–2 ปี",
         "en": "1–2 years"
-      }
+      },
+      "category": "support"
     },
     {
       "id": "application-support",
@@ -215,7 +216,8 @@
       "workHours": {
         "th": "08:00–17:00 น.",
         "en": "08:00–17:00"
-      }
+      },
+      "category": "support"
     },
     {
       "id": "project-manager",
@@ -361,7 +363,8 @@
       "workHours": {
         "th": "08:00–17:00 น.",
         "en": "08:00–17:00"
-      }
+      },
+      "category": "software"
     },
     {
       "id": "software-tester",
@@ -449,7 +452,8 @@
       "workHours": {
         "th": "08:00–17:00 น.",
         "en": "08:00–17:00"
-      }
+      },
+      "category": "software"
     },
     {
       "id": "mes-specialist",
@@ -591,7 +595,8 @@
         "en": [
           "Statutory benefits and benefits under the terms of employment"
         ]
-      }
+      },
+      "category": "manufacturing"
     },
     {
       "id": "field-service-engineer",
@@ -739,7 +744,8 @@
         "en": [
           "Statutory benefits and benefits under the terms of employment"
         ]
-      }
+      },
+      "category": "manufacturing"
     }
   ],
   "company": {

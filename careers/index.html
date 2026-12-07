@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles.css?v=careers-facts">
+  <link rel="stylesheet" href="/styles.css?v=outsource">
 </head>
 <body>
 
@@ -131,6 +131,22 @@
           </p>
         </div>
 
+        <div id="jobs-filters" class="form-grid job-filters" hidden>
+          <div class="field">
+            <label for="jobs-search"><span class="th">ค้นหาตำแหน่งงาน</span><span class="en">Search job titles</span></label>
+            <input id="jobs-search" type="search" aria-controls="jobs-grid">
+          </div>
+          <div class="field">
+            <label for="jobs-category"><span class="th">สายงาน</span><span class="en">Job category</span></label>
+            <select id="jobs-category" aria-controls="jobs-grid">
+              <option value="">ทั้งหมด / All categories</option>
+              <option value="support">สนับสนุนไอที / IT Support</option>
+              <option value="software">ซอฟต์แวร์และโครงการ / Software &amp; Projects</option>
+              <option value="manufacturing">เทคโนโลยีการผลิต / Manufacturing Technology</option>
+            </select>
+          </div>
+        </div>
+        <p id="jobs-no-match" role="status" hidden><span class="th">ไม่พบตำแหน่งที่ตรงกับตัวกรอง ลองเปลี่ยนคำค้นหรือสายงาน</span><span class="en">No matching openings. Try another search or category.</span></p>
         <div class="jobs-grid" id="jobs-grid" hidden></div>
       </div>
     </section>
@@ -324,6 +340,6 @@
   <script src="/script.js"></script>
   <script src="/emmy.js" defer></script>
   <script src="/careers/careers-rules.js"></script>
-  <script src="/careers/careers.js?v=10"></script>
+  <script src="/careers/careers.js?v=11"></script>
 </body>
 </html>

@@ -567,6 +567,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 .jobs-grid.is-job-detail { grid-template-columns: minmax(0, 1fr); }
+.job-filters { margin-block: 0 24px; }
+.job-filters[hidden], .job-card[hidden], .staffing-form[hidden] { display: none; }
+.staffing-form { max-width: 760px; margin-block: 20px; }
+#staffing-request { scroll-margin-top: 110px; }
 .job-facts {
   display: grid;
   grid-template-columns: minmax(0, 165px) minmax(0, 1fr);

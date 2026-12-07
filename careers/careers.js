@@ -152,6 +152,25 @@
   var notLiveEl = document.getElementById("jobs-not-live");
   var retryBtn = document.getElementById("jobs-retry");
   var jobsGridEl = document.getElementById("jobs-grid");
+  var jobFiltersEl = document.getElementById("jobs-filters");
+  var jobSearchEl = document.getElementById("jobs-search");
+  var jobCategoryEl = document.getElementById("jobs-category");
+  var noMatchingJobsEl = document.getElementById("jobs-no-match");
+
+  function filterJobCards() {
+    var query = jobSearchEl.value.trim().toLowerCase();
+    var category = jobCategoryEl.value;
+    var matched = false;
+    jobsGridEl.querySelectorAll(".job-card").forEach(function (card) {
+      var matches = card.dataset.searchTitle.includes(query) &&
+        (!category || card.dataset.category === category);
+      card.hidden = !matches;
+      matched = matched || matches;
+    });
+    noMatchingJobsEl.hidden = jobFiltersEl.hidden || matched;
+  }
+  jobSearchEl.addEventListener("input", filterJobCards);
+  jobCategoryEl.addEventListener("change", filterJobCards);
   var applySectionEl = document.getElementById("apply-section");
 
   var formEl = document.getElementById("career-application-form");
@@ -264,6 +283,8 @@
     emptyEl.hidden = state !== "empty";
     if (notLiveEl) notLiveEl.hidden = state !== "not-live";
     jobsGridEl.hidden = state !== "ready";
+    jobFiltersEl.hidden = state !== "ready" || jobsGridEl.classList.contains("is-job-detail");
+    if (!jobFiltersEl.hidden) filterJobCards();
     applySectionEl.hidden = jobsGridEl.classList.contains("is-job-detail") ||
       (state !== "ready" && state !== "empty");
   }
@@ -394,6 +415,8 @@
       var card = document.createElement("article");
       card.className = "job-card";
       card.setAttribute("data-job-id", job.id);
+      card.dataset.searchTitle = (job.title.th + " " + job.title.en).toLowerCase();
+      card.dataset.category = job.category || "";
 
       var meta = document.createElement("div");
       meta.className = "job-meta";
