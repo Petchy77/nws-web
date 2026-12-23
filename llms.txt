@@ -2,7 +2,7 @@
 
 > บริษัท นิว เวิลด์ โซลูชั่นส์ จำกัด (NEW WORLD SOLUTIONS CO., LTD.) provides B2B business technology solutions: Intelligent ERP (Ora One), B2B Managed IT Service (MSP), and AI & Machine Learning — backed by 30+ years of expertise in semiconductor and high-tech manufacturing.
 
-- Canonical website: https://nwsthai.com/
+- Canonical website: https://nwsthai.com/ (English), https://nwsthai.com/th/ (Thai)
 - Legal entity ID (Thailand): 0135569018076
 - Location: 29/55 Tara Ville, Khlong 5, Khlong Luang District, Pathum Thani, Thailand
 - Services: Intelligent ERP (Ora One); B2B Managed IT (MSP); AI & Machine Learning

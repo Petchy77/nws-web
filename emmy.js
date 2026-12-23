@@ -237,7 +237,8 @@
     var d = el("div", "emmy-msg " + who, text);
     if (opts.link) {
       var a = el("a", "emmy-link", opts.link[lang()]);
-      a.href = opts.link.href;
+      // Site links stay in the visitor's language (Thai pages live under /th/).
+      a.href = (lang() === "th" && opts.link.href.charAt(0) === "/" ? "/th" : "") + opts.link.href;
       if (/^https?:/.test(opts.link.href) && opts.link.href.indexOf(location.host) === -1) { a.target = "_blank"; a.rel = "noopener"; }
       d.appendChild(a);
     }

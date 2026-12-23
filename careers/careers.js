@@ -211,6 +211,9 @@
     return document.documentElement.classList.contains("lang-th") ? "th" : "en";
   }
 
+  // Thai pages live under /th/, so links stay in the visitor's language.
+  var pageBase = currentLang() === "th" ? "/th" : "";
+
   function resolveTurnstileSiteKey() {
     if (localOverride("sitekey")) return localOverride("sitekey");
     var meta = document.querySelector('meta[name="nws-turnstile-sitekey"]');
@@ -399,7 +402,7 @@
     if (selectedJob) {
       var back = document.createElement("a");
       back.className = "job-back";
-      back.href = "/careers/#jobs-grid";
+      back.href = pageBase + "/careers/#jobs-grid";
       back.appendChild(bilingualSpan("← ดูทุกตำแหน่ง", "← All openings"));
       jobsGridEl.appendChild(back);
     }
@@ -487,7 +490,7 @@
 
         var link = document.createElement("a");
         link.className = "job-detail-link";
-        link.href = "/careers/?job=" + encodeURIComponent(job.id) + "#jobs-grid";
+        link.href = pageBase + "/careers/?job=" + encodeURIComponent(job.id) + "#jobs-grid";
         link.appendChild(bilingualSpan("ดูรายละเอียดและสมัคร →", "View details and apply →"));
         card.appendChild(link);
         jobsGridEl.appendChild(card);
@@ -731,12 +734,6 @@
 
   retryBtn.addEventListener("click", function () {
     loadJobs();
-  });
-
-  document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      syncSelectOptionLabels();
-    });
   });
 
   formEl.addEventListener("submit", function (event) {

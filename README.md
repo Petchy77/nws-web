@@ -2,9 +2,29 @@
 
 Static corporate website for **New World Solutions Co., Ltd.**
 
+## Pages and languages
+
+Each page has an English URL and a Thai URL, so search engines index both languages:
+
+| Page | English | Thai |
+|---|---|---|
+| Home | `/` | `/th/` |
+| About | `/about/` | `/th/about/` |
+| … | `/<page>/` | `/th/<page>/` |
+
+**Edit the sources in `src/`, not the generated pages.** A source keeps both languages side by side (`<span class="th">…</span><span class="en">…</span>`, or any element with class `th` or `en`), and head tags carry the Thai title and description in a `data-th` attribute. Then run:
+
+```sh
+node scripts/sync-header.mjs   # only after changing the header in src/index.html
+node scripts/build-pages.mjs   # writes the English pages, the Thai pages under th/, and sitemap.xml
+node scripts/build-pages.mjs --check   # fails if a generated page is out of date
+```
+
+The build keeps only one language's text on each page, sets `lang`, the title, description, canonical URL and `hreflang` links, keeps internal links in the same language, and turns the TH / EN switch into links between the two versions of the page. English stays at the root and is the `x-default`.
+
 ## Local preview
 
-Open `index.html` directly, or run:
+Run (pages use root-relative links, so opening the file directly doesn't work well):
 
 ```sh
 python3 -m http.server 4173
@@ -42,7 +62,7 @@ curl https://nws-emmy.<subdomain>.workers.dev/health
 ```
 
 Then set `EMMY_ENDPOINT = "https://nws-emmy.<subdomain>.workers.dev/api/chat"` in `emmy.js` and push.
-Also add that Worker's origin to `connect-src` in the `Content-Security-Policy` meta tag of every page, or the browser will block the request.
+Also add that Worker's origin to `connect-src` in the `Content-Security-Policy` meta tag of every page source in `src/` (then rebuild), or the browser will block the request.
 
 - Model: `EMMY_MODEL` in `worker-emmy/wrangler.toml`. Defaults to a free (`:free`) OpenRouter model; free models have daily request limits, so check current free models at openrouter.ai/models.
 - Allowed origins, message limits, and the company knowledge live at the top of `worker-emmy/index.js`.
@@ -55,7 +75,7 @@ Also add that Worker's origin to `connect-src` in the `Content-Security-Policy` 
 
 The form posts to the `nws-careers` Cloudflare Worker (`worker-careers/`). The Turnstile token travels in the `X-Turnstile-Token` header so the Worker verifies it (and rate-limits, 5 per minute per IP) before reading the upload. It then validates the fields and the resume content, and emails the application with the resume attached to **candidate@nwsthai.com** through Microsoft Graph. Reply in Outlook goes straight to the applicant. Nothing is stored.
 
-The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` metas in `careers/index.html` are filled in.
+The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` metas in `src/careers/index.html` are filled in (then rebuild).
 
 ### One-time setup
 
@@ -83,7 +103,7 @@ The form stays closed until both `nws-careers-api` and `nws-turnstile-sitekey` m
    npx wrangler deploy        # prints https://nws-careers.<subdomain>.workers.dev
    ```
 
-5. **Open the form**: in `careers/index.html` set `nws-careers-api` to `https://nws-careers.<subdomain>.workers.dev/api/apply` and `nws-turnstile-sitekey` to the Turnstile site key, then push.
+5. **Open the form**: in `src/careers/index.html` set `nws-careers-api` to `https://nws-careers.<subdomain>.workers.dev/api/apply` and `nws-turnstile-sitekey` to the Turnstile site key, run `node scripts/build-pages.mjs`, then push.
 
 Local test: `http://localhost:4173/careers/?careersApi=<worker-url>/api/apply&sitekey=1x00000000000000000000AA` (Turnstile's always-pass test key; overrides work on localhost only). The Worker accepts the `http://localhost:4173` origin only when run with `ALLOW_LOCALHOST=true` (e.g. `npx wrangler dev --var ALLOW_LOCALHOST:true`); never set it in production.
 
@@ -93,7 +113,7 @@ Security events (rejections by Turnstile, origin, size, rate limit or file check
 
 ## Security headers
 
-GitHub Pages can't send custom HTTP headers, so every page carries a `Content-Security-Policy` meta tag (scripts only from this site and Turnstile, styles and fonts from this site and Google Fonts, network calls only to this site and the `nws-careers` Worker) and a referrer policy. Inline `style=""` attributes and inline scripts are not allowed: put styles in `styles.css`. `frame-ancestors` doesn't work in a meta tag, so `script.js` hides the page and breaks out when it is loaded inside another site's frame. When adding a new external script, font, image host or API, update the CSP on every page.
+GitHub Pages can't send custom HTTP headers, so every page carries a `Content-Security-Policy` meta tag (scripts only from this site and Turnstile, styles and fonts from this site and Google Fonts, network calls only to this site and the `nws-careers` Worker) and a referrer policy. Inline `style=""` attributes and inline scripts are not allowed: put styles in `styles.css`. `frame-ancestors` doesn't work in a meta tag, so `script.js` hides the page and breaks out when it is loaded inside another site's frame. When adding a new external script, font, image host or API, update the CSP in every page source and rebuild.
 
 ## SEO and discovery
 
@@ -113,7 +133,7 @@ Company registration, business categories, address, and registered capital are b
 
 ## Stack
 
-The site is hand-written static HTML with a single shared stylesheet (`styles.css`) and a small vanilla-JS behavior file (`script.js`) for the TH/EN toggle, mobile menu, footer year, and the contact form. There is no build step, CSS framework, or runtime CDN dependency beyond Google Fonts.
+The site is hand-written static HTML with a single shared stylesheet (`styles.css`) and a small vanilla-JS behavior file (`script.js`) for the mobile menu, footer year, and the contact form. The only build step is `scripts/build-pages.mjs`, a dependency-free Node script whose output is committed; there is no CSS framework, or runtime CDN dependency beyond Google Fonts.
 
 ## Images and media
 
@@ -126,8 +146,8 @@ convert assets/hero-server-room.jpg -resize 800x -quality 78 assets/hero-server-
 
 - The header uses `assets/logo-header.png` / `.webp`, sized for its 48px slot; `assets/logo.png` stays the full-size logo for structured data.
 - `assets/og-image.jpg` (1200×630) is the social preview image for every page.
-- The AI demo on `/solutions/` is `assets/ai-ml-demo.mp4` (about 70 KB, converted from the 630 KB GIF) with controls, so visitors can pause it. It doesn't autoplay for visitors who ask for reduced motion.
-- Images below the first screen use `loading="lazy"`; the TH/EN image pairs are lazy so only the visible language downloads.
+- The AI demo on `/solutions/` is `assets/ai-ml-demo.mp4` (about 70 KB, converted from a 630 KB GIF) with controls, so visitors can pause it. It doesn't autoplay for visitors who ask for reduced motion.
+- Images below the first screen use `loading="lazy"`. Screenshots with Thai and English versions sit in the source as a pair, and each language's page keeps only its own.
 
 ## Image credits
 
@@ -136,8 +156,7 @@ Photography and imagery are sourced from Wikimedia Commons and Ora One's officia
 - `assets/hero-server-room.jpg` — "BalticServers data center" by BalticServers.com, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - `assets/about-data-center.jpg` — "Virginia Tech - data center" by Christopher Bowns, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 - `assets/ora-one-screen.png` — Ora One working-screen screenshot provided by New World Solutions.
-- `assets/ai-ml-demo.gif` / `.mp4` — product demo screen recording provided by New World Solutions.
-- `assets/role-1-ai-ml.jpg` … `assets/role-7-field.jpg` — role cards cropped from the "Seven Critical Technology Roles" graphic provided by New World Solutions.
+- `assets/ai-ml-demo.mp4` — product demo screen recording provided by New World Solutions.
 - `assets/favicon.png` — derived from the company logo.
 
 The CC-licensed images require attribution and share-alike. For a fully public launch, consider replacing them with the company's own photography or explicitly licensed stock imagery.

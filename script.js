@@ -14,32 +14,8 @@
     return;
   }
 
-  /* ---- Language toggle (TH / EN) ---- */
-  function setLang(lang) {
-    root.classList.remove("lang-th", "lang-en");
-    root.classList.add("lang-" + lang);
-    root.setAttribute("lang", lang);
-
-    document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
-      var on = btn.getAttribute("data-lang") === lang;
-      btn.classList.toggle("active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-
-    try {
-      localStorage.setItem("nws-lang", lang);
-    } catch (e) { /* storage unavailable */ }
-  }
-
-  var saved = null;
-  try { saved = localStorage.getItem("nws-lang"); } catch (e) { saved = null; }
-  if (saved === "en" || saved === "th") { setLang(saved); }
-
-  document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setLang(btn.getAttribute("data-lang"));
-    });
-  });
+  /* ---- Language: each language has its own pages (/ and /th/), built by
+     scripts/build-pages.mjs, so the TH / EN switch is a plain link. ---- */
 
   /* ---- Mobile menu ---- */
   var menuBtn = document.getElementById("menu-toggle");
