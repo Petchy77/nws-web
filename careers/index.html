@@ -12,6 +12,15 @@
   <meta property="og:title" content="Careers — NWS">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nwsthai.com/careers/">
+  <meta property="og:site_name" content="New World Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="th_TH">
+  <meta property="og:image" content="https://nwsthai.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="New World Solutions — enterprise server room">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#10243e">
   <meta name="nws-careers-api" content="https://nws-careers.petch-natawat.workers.dev/api/apply">
   <meta name="nws-careers-allow-sample" content="false">
   <meta name="nws-turnstile-sitekey" content="0x4AAAAAAGalYhPF8stoHldU">
@@ -19,19 +28,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles.css?v=outsource-nav">
+  <link rel="stylesheet" href="/styles.css?v=a11y-speed">
 </head>
 <body>
+
+  <a class="skip-link" href="#main"><span class="th">ข้ามไปยังเนื้อหาหลัก</span><span class="en">Skip to main content</span></a>
 
   <div class="topbar">
     <div class="container">
       <div class="topbar-contact">
         <a href="mailto:support@nwsthai.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           support@nwsthai.com
         </a>
         <a href="tel:+66983179733">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="th">098 317 9733</span><span class="en">+66 (0) 98 317 9733</span>
         </a>
       </div>
@@ -46,7 +57,7 @@
   <header class="site-header">
     <div class="container">
       <a class="brand" href="/" aria-label="New World Solutions">
-        <img src="/assets/logo.png" alt="New World Solutions" class="brand-logo">
+        <picture><source srcset="/assets/logo-header.webp" type="image/webp"><img src="/assets/logo-header.png" alt="New World Solutions" class="brand-logo" width="226" height="96"></picture>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
@@ -60,8 +71,8 @@
 
       <div class="header-tools">
         <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" data-lang="th">TH</button>
-          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="th" aria-pressed="false">TH</button>
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
         </div>
         <a href="/it-outsourcing/#staffing-request" class="btn btn-primary header-cta"><span class="th">ขอทีมไอที</span><span class="en">Request Staffing</span></a>
       </div>
@@ -72,7 +83,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -178,47 +189,47 @@
             <form id="career-application-form" novalidate>
               <div class="form-grid">
                 <div class="field full">
-                  <label for="career-job"><span class="th">ตำแหน่งที่สมัคร</span><span class="en">Position</span> <span class="req">*</span></label>
+                  <label for="career-job"><span class="th">ตำแหน่งที่สมัคร</span><span class="en">Position</span> <span class="req" aria-hidden="true">*</span></label>
                   <select id="career-job" name="jobId" required></select>
                 </div>
 
                 <div class="field">
-                  <label for="career-first-name"><span class="th">ชื่อ</span><span class="en">First Name</span> <span class="req">*</span></label>
+                  <label for="career-first-name"><span class="th">ชื่อ</span><span class="en">First Name</span> <span class="req" aria-hidden="true">*</span></label>
                   <input id="career-first-name" name="firstName" type="text" autocomplete="given-name" maxlength="120" required>
                 </div>
 
                 <div class="field">
-                  <label for="career-last-name"><span class="th">นามสกุล</span><span class="en">Last Name</span> <span class="req">*</span></label>
+                  <label for="career-last-name"><span class="th">นามสกุล</span><span class="en">Last Name</span> <span class="req" aria-hidden="true">*</span></label>
                   <input id="career-last-name" name="lastName" type="text" autocomplete="family-name" maxlength="120" required>
                 </div>
 
                 <div class="field">
-                  <label for="career-birth-date"><span class="th">วันเกิด</span><span class="en">Date of Birth</span> <span class="req">*</span></label>
+                  <label for="career-birth-date"><span class="th">วันเกิด</span><span class="en">Date of Birth</span> <span class="req" aria-hidden="true">*</span></label>
                   <input id="career-birth-date" name="birthDate" type="date" autocomplete="bday" required>
                 </div>
 
                 <div class="field">
-                  <label for="career-education"><span class="th">วุฒิการศึกษาสูงสุด</span><span class="en">Highest Education</span> <span class="req">*</span></label>
+                  <label for="career-education"><span class="th">วุฒิการศึกษาสูงสุด</span><span class="en">Highest Education</span> <span class="req" aria-hidden="true">*</span></label>
                   <select id="career-education" name="education" required></select>
                 </div>
 
                 <div class="field full">
-                  <label for="career-major"><span class="th">สาขาที่จบ</span><span class="en">Field of Study</span> <span class="req">*</span></label>
+                  <label for="career-major"><span class="th">สาขาที่จบ</span><span class="en">Field of Study</span> <span class="req" aria-hidden="true">*</span></label>
                   <input id="career-major" name="major" type="text" maxlength="120" required>
                 </div>
 
                 <div class="field">
-                  <label for="career-email"><span class="th">อีเมล</span><span class="en">Email Address</span> <span class="req">*</span></label>
+                  <label for="career-email"><span class="th">อีเมล</span><span class="en">Email Address</span> <span class="req" aria-hidden="true">*</span></label>
                   <input id="career-email" name="email" type="email" autocomplete="email" maxlength="254" required>
                 </div>
 
                 <div class="field">
-                  <label for="career-phone"><span class="th">เบอร์มือถือ</span><span class="en">Mobile Number</span> <span class="req">*</span></label>
+                  <label for="career-phone"><span class="th">เบอร์มือถือ</span><span class="en">Mobile Number</span> <span class="req" aria-hidden="true">*</span></label>
                   <input id="career-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
                 </div>
 
                 <div class="field full">
-                  <label for="career-resume"><span class="th">แนบเรซูเม่</span><span class="en">Resume Attachment</span> <span class="req">*</span></label>
+                  <label for="career-resume"><span class="th">แนบเรซูเม่</span><span class="en">Resume Attachment</span> <span class="req" aria-hidden="true">*</span></label>
                   <p class="file-hint" id="career-file-rules">
                     <span class="th">รองรับไฟล์ PDF, DOCX หรือ DOC จำนวน 1 ไฟล์ ขนาดไม่เกิน 10 MB</span>
                     <span class="en">Accepted formats: 1 PDF, DOCX or DOC file, maximum size 10 MB.</span>
@@ -228,7 +239,7 @@
                 </div>
 
                 <div class="field full">
-                  <span class="captcha-label"><span class="th">ยืนยันว่าไม่ใช่บอท</span><span class="en">Verify you are human</span> <span class="req">*</span></span>
+                  <span class="captcha-label"><span class="th">ยืนยันว่าไม่ใช่บอท</span><span class="en">Verify you are human</span> <span class="req" aria-hidden="true">*</span></span>
                   <div id="career-captcha" class="captcha-box"></div>
                 </div>
               </div>
@@ -288,17 +299,18 @@
           </p>
         </div>
         <div>
-          <h4><span class="th">เมนู</span><span class="en">Navigation</span></h4>
+          <h2 class="footer-heading"><span class="th">เมนู</span><span class="en">Navigation</span></h2>
           <ul>
             <li><a href="/"><span class="th">หน้าแรก</span><span class="en">Home</span></a></li>
             <li><a href="/about/"><span class="th">เกี่ยวกับเรา</span><span class="en">About Us</span></a></li>
             <li><a href="/solutions/"><span class="th">บริการหลัก</span><span class="en">Core Services</span></a></li>
+            <li><a href="/it-outsourcing/">IT Outsource</a></li>
             <li><a href="/careers/"><span class="th">ร่วมงานกับเรา</span><span class="en">Careers</span></a></li>
             <li><a href="/contact/"><span class="th">ติดต่อ</span><span class="en">Contact</span></a></li>
           </ul>
         </div>
         <div>
-          <h4><span class="th">บริการ</span><span class="en">Services</span></h4>
+          <h2 class="footer-heading"><span class="th">บริการ</span><span class="en">Services</span></h2>
           <ul>
             <li><a href="/solutions/#ora-one"><span class="th">Ora One (Intelligent ERP)</span><span class="en">Ora One (Intelligent ERP)</span></a></li>
             <li><a href="/solutions/#msp"><span class="th">B2B Managed IT (MSP)</span><span class="en">B2B Managed IT (MSP)</span></a></li>
@@ -307,26 +319,26 @@
           </ul>
         </div>
         <div>
-          <h4><span class="th">ติดต่อ</span><span class="en">Contact</span></h4>
+          <h2 class="footer-heading"><span class="th">ติดต่อ</span><span class="en">Contact</span></h2>
           <ul class="footer-contact">
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <a href="tel:+66983179733"><span class="th">098 317 9733</span><span class="en">+66 (0) 98 317 9733</span></a>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span><span class="th">29/55 ธาราวิลล์ คลอง 5 อำเภอคลองหลวง จังหวัดปทุมธานี</span><span class="en">29/55 Tara Ville, Khlong 5, Khlong Luang District, Pathum Thani Province</span></span>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               <a href="mailto:support@nwsthai.com">support@nwsthai.com</a>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               <a href="mailto:support@oraonethai.com"><span class="th">support@oraonethai.com (ฝ่ายสนับสนุน Ora One)</span><span class="en">support@oraonethai.com (Ora One App Support)</span></a>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               <a href="https://nwsthai.com/">nwsthai.com</a>
             </li>
           </ul>
@@ -334,7 +346,7 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> New World Solutions Co., Ltd. <span class="th">สงวนลิขสิทธิ์</span><span class="en">All rights reserved.</span></span>
-        <nav>
+        <nav aria-label="Footer">
           <a href="/about/"><span class="th">เกี่ยวกับเรา</span><span class="en">About</span></a>
           <a href="/solutions/"><span class="th">บริการ</span><span class="en">Services</span></a>
           <a href="/careers/"><span class="th">ร่วมงานกับเรา</span><span class="en">Careers</span></a>
@@ -344,7 +356,7 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=shared-header"></script>
+  <script src="/script.js?v=a11y-speed"></script>
   <script src="/emmy.js" defer></script>
   <script src="/careers/careers-rules.js"></script>
   <script src="/careers/careers.js?v=11"></script>

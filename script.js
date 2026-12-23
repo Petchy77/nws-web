@@ -21,7 +21,9 @@
     root.setAttribute("lang", lang);
 
     document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      var on = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
     try {
@@ -75,6 +77,14 @@
     });
   }
 
+  /* ---- Respect reduced motion: don't autoplay demo videos ---- */
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video[autoplay]").forEach(function (video) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+  }
+
   /* ---- Footer year ---- */
   var yearEl = document.getElementById("year");
   if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
@@ -84,6 +94,13 @@
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+
+      /* The form uses novalidate so the browser doesn't block the mailto hand-off,
+         but required fields and the email format still have to be filled in. */
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
 
       var value = function (selector) {
         var el = form.querySelector(selector);

@@ -115,6 +115,20 @@ Company registration, business categories, address, and registered capital are b
 
 The site is hand-written static HTML with a single shared stylesheet (`styles.css`) and a small vanilla-JS behavior file (`script.js`) for the TH/EN toggle, mobile menu, footer year, and the contact form. There is no build step, CSS framework, or runtime CDN dependency beyond Google Fonts.
 
+## Images and media
+
+Pages serve WebP through `<picture>` with the original JPG or PNG as the fallback. Large photos and screenshots have two widths (`name.webp` at 1600px and `name-800.webp`) chosen with `srcset`/`sizes`. When you replace one of these images, export new WebP files at both widths with the same names. Example with ImageMagick:
+
+```sh
+convert assets/hero-server-room.jpg -quality 78 assets/hero-server-room.webp
+convert assets/hero-server-room.jpg -resize 800x -quality 78 assets/hero-server-room-800.webp
+```
+
+- The header uses `assets/logo-header.png` / `.webp`, sized for its 48px slot; `assets/logo.png` stays the full-size logo for structured data.
+- `assets/og-image.jpg` (1200×630) is the social preview image for every page.
+- The AI demo on `/solutions/` is `assets/ai-ml-demo.mp4` (about 70 KB, converted from the 630 KB GIF) with controls, so visitors can pause it. It doesn't autoplay for visitors who ask for reduced motion.
+- Images below the first screen use `loading="lazy"`; the TH/EN image pairs are lazy so only the visible language downloads.
+
 ## Image credits
 
 Photography and imagery are sourced from Wikimedia Commons and Ora One's official site under free licenses:
@@ -122,7 +136,7 @@ Photography and imagery are sourced from Wikimedia Commons and Ora One's officia
 - `assets/hero-server-room.jpg` — "BalticServers data center" by BalticServers.com, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - `assets/about-data-center.jpg` — "Virginia Tech - data center" by Christopher Bowns, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 - `assets/ora-one-screen.png` — Ora One working-screen screenshot provided by New World Solutions.
-- `assets/ai-ml-demo.gif` — product demo screen recording provided by New World Solutions.
+- `assets/ai-ml-demo.gif` / `.mp4` — product demo screen recording provided by New World Solutions.
 - `assets/role-1-ai-ml.jpg` … `assets/role-7-field.jpg` — role cards cropped from the "Seven Critical Technology Roles" graphic provided by New World Solutions.
 - `assets/favicon.png` — derived from the company logo.
 
