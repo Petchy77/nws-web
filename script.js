@@ -14,30 +14,8 @@
     return;
   }
 
-  /* ---- Language toggle (TH / EN) ---- */
-  function setLang(lang) {
-    root.classList.remove("lang-th", "lang-en");
-    root.classList.add("lang-" + lang);
-    root.setAttribute("lang", lang);
-
-    document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    try {
-      localStorage.setItem("nws-lang", lang);
-    } catch (e) { /* storage unavailable */ }
-  }
-
-  var saved = null;
-  try { saved = localStorage.getItem("nws-lang"); } catch (e) { saved = null; }
-  if (saved === "en" || saved === "th") { setLang(saved); }
-
-  document.querySelectorAll(".lang-toggle button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      setLang(btn.getAttribute("data-lang"));
-    });
-  });
+  /* ---- Language: each language has its own pages (/ and /th/), built by
+     scripts/build-pages.mjs, so the TH / EN switch is a plain link. ---- */
 
   /* ---- Mobile menu ---- */
   var menuBtn = document.getElementById("menu-toggle");
@@ -75,6 +53,14 @@
     });
   }
 
+  /* ---- Respect reduced motion: don't autoplay demo videos ---- */
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video[autoplay]").forEach(function (video) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    });
+  }
+
   /* ---- Footer year ---- */
   var yearEl = document.getElementById("year");
   if (yearEl) { yearEl.textContent = String(new Date().getFullYear()); }
@@ -84,6 +70,13 @@
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+
+      /* The form uses novalidate so the browser doesn't block the mailto hand-off,
+         but required fields and the email format still have to be filled in. */
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
 
       var value = function (selector) {
         var el = form.querySelector(selector);

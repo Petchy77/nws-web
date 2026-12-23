@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const root = new URL("../", import.meta.url);
+// Copies the header from src/index.html to the other page sources in src/.
+// Run node scripts/build-pages.mjs afterwards.
+const root = new URL("../src/", import.meta.url);
 const headerPattern = /  <div class="topbar">[\s\S]*?  <\/header>/;
 const navPattern = /<nav\b[\s\S]*?<\/nav>/;
 const active = ' class="active" aria-current="page"';
