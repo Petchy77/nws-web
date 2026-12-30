@@ -55,13 +55,9 @@
       th: "กรุณากรอกเบอร์มือถือ",
       en: "Please enter your mobile number."
     },
-    CAPTCHA_REQUIRED: {
-      th: "กรุณายืนยันว่าไม่ใช่บอทก่อนส่งใบสมัคร",
-      en: "Please complete the human verification before submitting."
-    },
     CAPTCHA_FAILED: {
-      th: "การยืนยันว่าไม่ใช่บอทไม่ผ่านหรือหมดอายุ กรุณายืนยันใหม่แล้วส่งอีกครั้ง",
-      en: "Human verification failed or expired. Please verify again and resubmit."
+      th: "ยืนยันตัวตนไม่สำเร็จ ข้อมูลและไฟล์ยังอยู่ กรุณากดส่งใบสมัครอีกครั้งเพื่อเริ่มการยืนยันใหม่",
+      en: "Verification failed. Your details and file are still here. Select Submit Application to verify again."
     },
     EMAIL_REQUIRED: {
       th: "กรุณากรอกอีเมลติดต่อ",
@@ -195,7 +191,8 @@
   var openJobs = [];
   var isSubmitting = false;
   var turnstileWidgetId = null;
-  var turnstileToken = "";
+  var pendingVerification = null;
+  var turnstileLoading = false;
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
   function localOverride(name) {
@@ -606,17 +603,24 @@
 
   /* ---- Cloudflare Turnstile (human verification) ---- */
   function loadTurnstile(siteKey) {
-    if (turnstileWidgetId !== null || !captchaEl) return;
+    if (turnstileWidgetId !== null || !captchaEl || turnstileLoading) return;
+    turnstileLoading = true;
     window.nwsCareersTurnstileReady = function () {
+      turnstileLoading = false;
       if (!window.turnstile || turnstileWidgetId !== null) return;
       turnstileWidgetId = window.turnstile.render(captchaEl, {
         sitekey: siteKey,
         action: "careers-apply",
         language: currentLang(),
-        callback: function (token) { turnstileToken = token; },
-        "expired-callback": function () { turnstileToken = ""; },
-        "error-callback": function () { turnstileToken = ""; }
+        execution: "execute",
+        appearance: "execute",
+        retry: "never",
+        callback: finishVerification,
+        "expired-callback": verificationFailed,
+        "timeout-callback": verificationFailed,
+        "error-callback": verificationFailed
       });
+      if (pendingVerification) executeVerification();
     };
     if (window.turnstile) {
       window.nwsCareersTurnstileReady();
@@ -626,14 +630,52 @@
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nwsCareersTurnstileReady";
     script.async = true;
     script.defer = true;
+    script.onerror = function () {
+      turnstileLoading = false;
+      verificationFailed();
+    };
     document.head.appendChild(script);
   }
 
-  function resetTurnstile() {
-    turnstileToken = "";
-    if (window.turnstile && turnstileWidgetId !== null) {
-      try { window.turnstile.reset(turnstileWidgetId); } catch (e) {}
+  function verificationFailed() {
+    finishVerification(null);
+  }
+
+  function finishVerification(token) {
+    if (!pendingVerification) return;
+    var pending = pendingVerification;
+    pendingVerification = null;
+    clearTimeout(pending.timeout);
+    pending.resolve(token);
+  }
+
+  function executeVerification() {
+    try {
+      window.turnstile.reset(turnstileWidgetId);
+      window.turnstile.execute(captchaEl);
+    } catch (e) {
+      verificationFailed();
     }
+  }
+
+  function retireVerification() {
+    captchaEl.hidden = true;
+    if (window.turnstile && turnstileWidgetId !== null) {
+      try { window.turnstile.remove(turnstileWidgetId); } catch (e) {}
+    }
+    turnstileWidgetId = null;
+  }
+
+  function requestVerification() {
+    captchaEl.hidden = false;
+    return new Promise(function (resolve) {
+      pendingVerification = {
+        resolve: resolve,
+        timeout: setTimeout(verificationFailed, 90000)
+      };
+      if (turnstileWidgetId !== null) executeVerification();
+      else loadTurnstile(resolveTurnstileSiteKey());
+    });
   }
 
   function loadJobs() {
@@ -786,15 +828,6 @@
       return;
     }
 
-    if (!turnstileToken) {
-      if (turnstileWidgetId === null && captchaEl.hidden) {
-        captchaEl.hidden = false;
-        loadTurnstile(resolveTurnstileSiteKey());
-      }
-      showFeedback("is-error", "CAPTCHA_REQUIRED");
-      return;
-    }
-
     // Check the file content before uploading (the server always checks again).
     // Older browsers without DecompressionStream skip the deep check and rely on the server.
     setSubmittingState(true);
@@ -810,7 +843,7 @@
           resumeEl.focus();
           return;
         }
-        sendApplication(fieldCheck, selectedFile, apiUrl);
+        verifyAndSubmit(fieldCheck, selectedFile, apiUrl, false);
       })
       .catch(function () {
         setSubmittingState(false);
@@ -830,7 +863,22 @@
     });
   }
 
-  function sendApplication(fieldCheck, selectedFile, apiUrl) {
+  function verifyAndSubmit(fieldCheck, selectedFile, apiUrl, retried) {
+    var status = document.getElementById("career-submit-status");
+    status.textContent = "";
+    status.appendChild(bilingualSpan("กำลังยืนยันตัวตน กรุณารอสักครู่", "Verifying. Please wait."));
+    requestVerification().then(function (token) {
+      if (!token) {
+        retireVerification();
+        setSubmittingState(false);
+        showFeedback("is-error", "CAPTCHA_FAILED");
+        return;
+      }
+      sendApplication(fieldCheck, selectedFile, apiUrl, token, retried);
+    });
+  }
+
+  function sendApplication(fieldCheck, selectedFile, apiUrl, token, retried) {
     var formData = new FormData();
     Object.keys(fieldCheck.data).forEach(function (key) {
       formData.append(key, fieldCheck.data[key]);
@@ -846,10 +894,10 @@
 
     setSubmittingState(true);
 
-    var accepted = false;
+    var retryVerification = false;
     fetch(apiUrl, {
       method: "POST",
-      headers: { "X-Turnstile-Token": turnstileToken },
+      headers: { "X-Turnstile-Token": token },
       body: formData,
       signal: controller ? controller.signal : undefined
     })
@@ -866,13 +914,6 @@
       .then(function (result) {
         if (result.status === 202 && result.body && result.body.ok === true &&
             result.body.referenceId && !result.body.messageCode) {
-          accepted = true;
-          turnstileToken = "";
-          captchaEl.hidden = true;
-          if (window.turnstile && turnstileWidgetId !== null) {
-            try { window.turnstile.remove(turnstileWidgetId); } catch (e) {}
-          }
-          turnstileWidgetId = null;
           showFeedback("is-success", "APPLICATION_ACCEPTED", {
             referenceId: result.body.referenceId,
             jobTitle: result.body.jobTitle
@@ -885,6 +926,11 @@
         }
 
         var code = result.body && result.body.messageCode ? result.body.messageCode : "";
+        // The Worker rejects this case before reading the application or sending email.
+        if (!retried && result.status === 403 && code === "CAPTCHA_FAILED" && result.body.ok === false) {
+          retryVerification = true;
+          return;
+        }
         if (!code) {
           if (result.status === 409) code = "JOB_UNAVAILABLE";
           else if (result.status === 413) code = "PAYLOAD_TOO_LARGE";
@@ -902,8 +948,11 @@
       })
       .finally(function () {
         if (timeoutId) clearTimeout(timeoutId);
-        // Failed attempts need a fresh token. Accepted applications retire the widget.
-        if (!accepted) resetTurnstile();
+        if (retryVerification) {
+          verifyAndSubmit(fieldCheck, selectedFile, apiUrl, true);
+          return;
+        }
+        retireVerification();
         setSubmittingState(false);
       });
   }
