@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="/styles.css?v=ui-refine">
+  <link rel="stylesheet" href="/styles.css?v=hallmark">
 </head>
 <body>
 
@@ -101,88 +101,87 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" aria-labelledby="contact-channels">
       <div class="container">
-        <div class="split">
-          <!-- Form -->
-          <div class="contact-card">
-            <h2 class="section-title form-title"><span class="en">Send us a message</span></h2>
-            <p class="form-note form-intro">
-              
-              <span class="en">Review and send the draft in your email app.</span>
-            </p>
-            <form id="consultation-form" novalidate>
-              <div class="form-grid">
-                <div class="field">
-                  <label for="contact-name"><span class="en">Full name</span> <span class="req" aria-hidden="true">*</span></label>
-                  <input id="contact-name" type="text" autocomplete="name" placeholder="Somchai / John Doe" required>
-                </div>
-                <div class="field">
-                  <label for="company-name"><span class="en">Company</span> <span class="req" aria-hidden="true">*</span></label>
-                  <input id="company-name" type="text" autocomplete="organization" required>
-                </div>
-                <div class="field">
-                  <label for="contact-email"><span class="en">Email</span> <span class="req" aria-hidden="true">*</span></label>
-                  <input id="contact-email" type="email" autocomplete="email" required>
-                </div>
-                <div class="field">
-                  <label for="contact-phone"><span class="en">Phone</span></label>
-                  <input id="contact-phone" type="tel" autocomplete="tel">
-                </div>
-                <div class="field full">
-                  <label for="contact-interest"><span class="en">Topic</span></label>
-                  <select id="contact-interest">
-                    <option value="Ora One (Intelligent ERP)">Ora One (Intelligent ERP)</option>
-                    <option value="B2B Managed IT Service (MSP)">B2B Managed IT Service (MSP)</option>
-                    <option value="AI &amp; Machine Learning Solutions">AI &amp; Machine Learning Solutions</option>
-                    <option value="Other">Other / อื่น ๆ</option>
-                  </select>
-                </div>
-                <div class="field full">
-                  <label for="contact-message"><span class="en">Message</span></label>
-                  <textarea id="contact-message" placeholder="Tell us about your needs..."></textarea>
-                </div>
-              </div>
-              <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary">
-                  <span class="en">Open draft</span>
-                </button>
-              </div>
-            </form>
+        <h2 class="section-title" id="contact-channels"><span class="en">Contact options</span></h2>
+        <div class="contact-channels">
+          <div class="contact-block">
+            <h3><span class="en">NWS services</span></h3>
+            <a href="mailto:support@nwsthai.com">support@nwsthai.com</a>
           </div>
+          <div class="contact-block">
+            <h3><span class="en">Ora One support</span></h3>
+            <a href="mailto:support@oraonethai.com">support@oraonethai.com</a>
+          </div>
+          <div class="contact-block">
+            <h3><span class="en">Phone</span></h3>
+            <a href="tel:+66983179733"><span class="en">+66 (0) 98 317 9733</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Contact info -->
-          <div>
-            <div class="contact-card">
-              <div class="contact-block">
-                <div class="label"><span class="en">Email</span></div>
-                <a href="mailto:support@nwsthai.com">support@nwsthai.com</a>
+    <section class="section-alt">
+      <div class="container">
+        <div class="contact-card consultation-card">
+          <h2 class="section-title form-title"><span class="en">Send us a message</span></h2>
+          <p class="form-note form-intro">
+            <span class="en">Review and send the draft in your email app.</span>
+          </p>
+          <form id="consultation-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="contact-name"><span class="en">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="contact-name" type="text" autocomplete="name" placeholder="Somchai / John Doe" required>
               </div>
-              <div class="contact-block">
-                <div class="label"><span class="en">Ora One support</span></div>
-                <a href="mailto:support@oraonethai.com">support@oraonethai.com</a>
+              <div class="field">
+                <label for="company-name"><span class="en">Company</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="company-name" type="text" autocomplete="organization" required>
               </div>
-              <div class="contact-block">
-                <div class="label"><span class="en">Phone</span></div>
-                <a href="tel:+66983179733"><span class="en">+66 (0) 98 317 9733</span></a>
+              <div class="field">
+                <label for="contact-email"><span class="en">Email</span> <span class="req" aria-hidden="true">*</span></label>
+                <input id="contact-email" type="email" autocomplete="email" required>
               </div>
-              <div class="contact-block">
-                <div class="label"><span class="en">Address</span></div>
-                <p>
-                  
-                  <span class="en">29/55 Tara Ville, Khlong 5, Khlong Luang District, Pathum Thani Province</span>
-                </p>
+              <div class="field">
+                <label for="contact-phone"><span class="en">Phone</span></label>
+                <input id="contact-phone" type="tel" autocomplete="tel">
               </div>
-              <div class="contact-block">
-                <div class="label"><span class="en">Business Hours</span></div>
-                <p><span class="en">Monday–Friday, 9:00–18:00 (GMT+7)</span></p>
+              <div class="field full">
+                <label for="contact-interest"><span class="en">Topic</span></label>
+                <select id="contact-interest">
+                  <option value="Ora One (Intelligent ERP)">Ora One (Intelligent ERP)</option>
+                  <option value="B2B Managed IT Service (MSP)">B2B Managed IT Service (MSP)</option>
+                  <option value="AI &amp; Machine Learning Solutions">AI &amp; Machine Learning Solutions</option>
+                  <option value="Other">Other / อื่น ๆ</option>
+                </select>
               </div>
-              <div class="contact-block">
-                <div class="label"><span class="en">Website</span></div>
-                <a href="https://nwsthai.com/">nwsthai.com</a>
+              <div class="field full">
+                <label for="contact-message"><span class="en">Message</span></label>
+                <textarea id="contact-message" placeholder="Tell us about your needs..."></textarea>
               </div>
             </div>
-          </div>
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary">
+                <span class="en">Open draft</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="office">
+      <div class="container office-details">
+        <div>
+          <h2 class="section-title" id="office"><span class="en">Office address</span></h2>
+          <p>
+            <span class="en">29/55 Tara Ville, Khlong 5, Khlong Luang District, Pathum Thani Province</span>
+          </p>
+          <a href="https://nwsthai.com/">nwsthai.com</a>
+        </div>
+        <div>
+          <h2 class="section-title"><span class="en">Business hours</span></h2>
+          <p><span class="en">Monday–Friday, 9:00–18:00 (GMT+7)</span></p>
         </div>
       </div>
     </section>
