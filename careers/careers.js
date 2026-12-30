@@ -488,7 +488,7 @@
         var link = document.createElement("a");
         link.className = "job-detail-link";
         link.href = pageBase + "/careers/?job=" + encodeURIComponent(job.id) + "#jobs-grid";
-        link.appendChild(bilingualSpan("ดูรายละเอียดและสมัคร →", "View details and apply →"));
+        link.appendChild(bilingualSpan("ดูรายละเอียดและสมัคร", "Details & apply"));
         card.appendChild(link);
         jobsGridEl.appendChild(card);
         return;

@@ -245,7 +245,7 @@
     if (opts.contact) {
       var b = el("button", "emmy-cta", T[lang()].contactChip);
       b.type = "button";
-      b.addEventListener("click", function () { b.disabled = true; showLeadForm(); });
+      b.addEventListener("click", showLeadForm);
       d.appendChild(b);
     }
     log.appendChild(d);

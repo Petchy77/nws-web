@@ -20,7 +20,7 @@
       },
       "summary": {
         "th": "แก้ไขปัญหา Hardware, Software และ Network เบื้องต้น ให้บริการ Call Support และ Remote Support แก่ผู้ใช้งาน",
-        "en": "Troubleshoot basic hardware, software, and network issues and provide phone and remote support to users."
+        "en": "Troubleshoot hardware, software and networks."
       },
       "duties": {
         "th": [
@@ -123,7 +123,7 @@
       },
       "summary": {
         "th": "สนับสนุนการใช้งานแอปพลิเคชัน ทำงานร่วมกับทีมพัฒนาและทีมโครงสร้างพื้นฐาน และดูแลฐานความรู้",
-        "en": "Support business applications, work with development and infrastructure teams, and maintain the knowledge base."
+        "en": "Support applications and maintain documentation."
       },
       "duties": {
         "th": [
@@ -228,7 +228,7 @@
       },
       "summary": {
         "th": "บริหารโครงการ IT สำหรับโรงงานเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ขั้นสูง เชื่อมระบบการผลิตกับระบบ IT ขององค์กร",
-        "en": "Lead IT projects in semiconductor and advanced electronics manufacturing, connecting factory systems with enterprise IT."
+        "en": "Lead semiconductor IT projects."
       },
       "benefits": {
         "th": [
@@ -375,7 +375,7 @@
       },
       "summary": {
         "th": "วางแผนและทดสอบซอฟต์แวร์ ออกแบบกรณีทดสอบ และรายงานข้อบกพร่อง",
-        "en": "Plan and execute software tests, design test cases, and report defects."
+        "en": "Design tests and report defects."
       },
       "duties": {
         "th": [
@@ -464,7 +464,7 @@
       },
       "summary": {
         "th": "ดูแลและพัฒนาระบบ Manufacturing Execution System (MES) สำหรับการผลิตเซมิคอนดักเตอร์และอิเล็กทรอนิกส์ขั้นสูง เชื่อมเครื่องจักรกับระบบโรงงานและดูแลการตรวจสอบย้อนกลับ",
-        "en": "Implement, develop, and support Manufacturing Execution Systems (MES) for semiconductor and advanced electronics manufacturing, with a focus on equipment integration and production traceability."
+        "en": "Integrate equipment and trace production lots."
       },
       "employmentType": {
         "th": "Full-time",
@@ -607,7 +607,7 @@
       },
       "summary": {
         "th": "ติดตั้ง บำรุงรักษา และวิเคราะห์ปัญหาเครื่องจักรเซมิคอนดักเตอร์ พร้อมสนับสนุนลูกค้าหน้างาน",
-        "en": "Install, maintain, and troubleshoot semiconductor manufacturing equipment and provide on-site customer support."
+        "en": "Maintain semiconductor equipment on site."
       },
       "employmentType": {
         "th": "Full-time",
