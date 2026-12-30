@@ -1045,3 +1045,10 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* Hidden when the page is loaded inside another site's frame (see script.js) */
 html.nws-framed { display: none !important; }
+
+/* App privacy policies (/privacy/<app>/) */
+.policy { max-width: 760px; }
+.policy h2 { font-size: 22px; margin: 32px 0 10px; color: var(--blue-deep); }
+.policy h2:first-child { margin-top: 0; }
+.policy p, .policy li { line-height: 1.7; }
+.policy ul { padding-left: 22px; margin: 0 0 16px; }

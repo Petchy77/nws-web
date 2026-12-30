@@ -16,7 +16,8 @@ import { dirname } from "node:path";
 
 const SITE = "https://nwsthai.com";
 const root = new URL("../", import.meta.url);
-const PAGES = ["", "about/", "solutions/", "it-outsourcing/", "careers/", "contact/"];
+const PAGES = ["", "about/", "solutions/", "it-outsourcing/", "careers/", "contact/",
+  "privacy/stickwise/", "privacy/stickwise-kids/", "privacy/bloom-baby/"];
 const LANGS = {
   en: { prefix: "", other: "th", locale: "en_US", otherLocale: "th_TH" },
   th: { prefix: "th/", other: "en", locale: "th_TH", otherLocale: "en_US" },
@@ -116,7 +117,7 @@ function build(source, page, lang) {
 
   // Internal page links stay in the same language
   if (L.prefix) {
-    html = html.replace(/href="\/((?:about|solutions|it-outsourcing|careers|contact)\/)?([?#][^"]*)?"/g,
+    html = html.replace(/href="\/((?:about|solutions|it-outsourcing|careers|contact|privacy\/[a-z-]+)\/)?([?#][^"]*)?"/g,
       (_, slug = "", rest = "") => `href="/${L.prefix}${slug}${rest}"`);
   }
 
